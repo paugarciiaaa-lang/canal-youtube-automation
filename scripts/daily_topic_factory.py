@@ -106,7 +106,7 @@ def main():
     if len(fresh)<15:
         prompt=f"""Eres editor de un canal documental financiero en español de España.
 Pilar prioritario: «Monopolios invisibles e industrias en la sombra» (objetivo aproximado 35% del canal).
-Propón 20 ideas NUEVAS sobre empresas, economía real, propiedad corporativa, marcas bajo un mismo grupo, concentración de mercados, cadenas de suministro, patentes, intermediarios, costes/márgenes y poder del consumidor.
+Propón 20 ideas NUEVAS: exactamente 7 del Pilar 1 (35%) y 13 de otros temas financieros generales (banca, inflación, deuda, mercados, sistemas financieros y modelos de negocio). No inventes nombres de pilares no definidos.
 El 35% es una proporción editorial del calendario, no una cuota de mercado.
 Fecha local: {TODAY}. Usa actualidad solo si los titulares permiten una conexión real; GDELT es descubrimiento, nunca prueba. Si no hay novedad, evergreen.
 Evita consejos de inversión, rumores, acusaciones de ilegalidad sin evidencia y títulos con cifras sin fuente.
@@ -154,6 +154,19 @@ No reutilices casos de la lista. Para actualidad, fecha y URL deben proceder de 
     # Actualidad tiene prioridad solo si se ha revisado hoy; el resto rota por cola.
     fresh.sort(key=lambda x:(0 if x.get("timeliness_type")=="recent_update" and
         x.get("checked_on")==TODAY and set(x.get("source_urls",[])).intersection(discovered_urls) else 1))
+    # Mantiene el Pilar 1 cerca del 35% en una ventana móvil de 20 episodios.
+    # Los IDs antiguos sin pillar_id se ignoran durante la transición del canal.
+    topic_by_id={item["id"]:item for item in topics}
+    recent_known=[topic_by_id[x] for x in history.get("used_ids",[])[-20:] if x in topic_by_id]
+    recent_primary=sum(1 for item in recent_known if item.get("pillar_id")=="pillar_1_hidden_monopolies")
+    target_share=0.35
+    primary_due=(not recent_known) or (recent_primary/max(1,len(recent_known)) < target_share)
+    preferred=[item for item in fresh if item.get("pillar_id")=="pillar_1_hidden_monopolies"]
+    other=[item for item in fresh if item.get("pillar_id")!="pillar_1_hidden_monopolies"]
+    if primary_due and preferred:
+        fresh=preferred+other
+    elif other:
+        fresh=other+preferred
     selected=fresh[0]
     selected["status"]="selected"
     selected["selected_for_date"]=TODAY
