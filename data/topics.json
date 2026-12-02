@@ -98,5 +98,30 @@
     "id": "stock_exchange_ipo",
     "video_subject": "Qué sucede cuando una empresa sale a bolsa y quién cobra en el proceso",
     "pillar_id": "other_finance"
+  },
+  {
+    "id": "government_bond_market",
+    "video_subject": "Cómo funciona el mercado de deuda pública y quién presta dinero a los gobiernos",
+    "pillar_id": "other_finance"
+  },
+  {
+    "id": "payment_app_business",
+    "video_subject": "Cómo gana dinero una aplicación de pagos cuando parece gratuita",
+    "pillar_id": "other_finance"
+  },
+  {
+    "id": "commodity_price_chain",
+    "video_subject": "Cómo el precio de las materias primas termina afectando a lo que compras",
+    "pillar_id": "other_finance"
+  },
+  {
+    "id": "corporate_bonds",
+    "video_subject": "Por qué las empresas emiten bonos en lugar de pedir solo préstamos bancarios",
+    "pillar_id": "other_finance"
+  },
+  {
+    "id": "pension_fund_system",
+    "video_subject": "Qué hacen los fondos de pensiones con el dinero que administran",
+    "pillar_id": "other_finance"
   }
 ]
