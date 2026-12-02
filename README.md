@@ -96,6 +96,10 @@ La guía de producción de clips animados con el personaje recurrente aprobado e
 **Importante:** Flow se opera manualmente; este repositorio no automatiza su navegador ni genera clips dentro de Google Flow. La guía separa una prueba visual corta de la generación de documentales largos para evitar ejecutar todo el pipeline al probar el estilo.
 
 
+### Control de créditos de Google Flow
+
+Antes de generar clips, consulta [docs/flow_credit_budget.md](docs/flow_credit_budget.md) y ejecuta [scripts/flow_credit_budget.py](scripts/flow_credit_budget.py) con el CSV de planificación. El presupuesto predeterminado es 100 créditos por episodio (8 clips de 8 s + hasta 2 reemplazos en Veo 3.1 Lite, sujeto al coste que muestre Flow). La generación en Flow sigue siendo manual; el planificador sirve como barrera de presupuesto.
+
 ### Montaje de clips animados de Google Flow
 
 Tras descargar los clips y la narración, sigue [docs/flow_clip_montage.md](docs/flow_clip_montage.md) y ejecuta la acción **Montar documental con clips de Google Flow**. El script [scripts/flow_clip_montage.py](scripts/flow_clip_montage.py) normaliza y concatena clips, añade voz y subtítulos opcionales y entrega un MP4 con informe QA. La generación en Flow sigue siendo manual; este job solo monta los archivos que subas.
