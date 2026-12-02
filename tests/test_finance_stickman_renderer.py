@@ -16,14 +16,14 @@ class FinanceStickmanTests(unittest.TestCase):
         self.assertEqual(renderer.classify_scene("La cadena de suministro"), "supply")
 
     def test_draws_consistent_2d_scene(self):
+        try:
+            from PIL import Image
+        except ImportError:
+            self.skipTest("Pillow is installed only in the full renderer test workflow")
         with tempfile.TemporaryDirectory() as temp:
             path=Path(temp)/"scene.png"
             renderer.draw_scene(path,0,1,"glasses","La industria de las gafas")
             self.assertTrue(path.is_file())
-            try:
-                from PIL import Image
-            except ImportError:
-                self.skipTest("Pillow is installed only in the full renderer test workflow")
             with Image.open(path) as im:
                 self.assertEqual(im.size,(1920,1080))
 
