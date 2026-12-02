@@ -20,7 +20,10 @@ class FinanceStickmanTests(unittest.TestCase):
             path=Path(temp)/"scene.png"
             renderer.draw_scene(path,0,1,"glasses","La industria de las gafas")
             self.assertTrue(path.is_file())
-            from PIL import Image
+            try:
+                from PIL import Image
+            except ImportError:
+                self.skipTest("Pillow is installed only in the full renderer test workflow")
             with Image.open(path) as im:
                 self.assertEqual(im.size,(1920,1080))
 
