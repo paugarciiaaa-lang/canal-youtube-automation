@@ -12,13 +12,14 @@ on:
         type: string
         default: ''
       visual_mode:
-        description: 'Fuente visual del documental'
+        description: 'Estilo visual del documental financiero'
         required: true
         type: choice
         options:
+          - stickman_2d
           - stock
           - flow_images
-        default: stock
+        default: stickman_2d
 concurrency:
   group: caspitas-generacion
   cancel-in-progress: false
@@ -102,14 +103,14 @@ jobs:
             python3 scripts/daily_topic_factory.py
           fi
           cat > topic_prompt.txt <<'PROMPT'
-          DOCUMENTAL EN ESPAÑOL DE ESPAÑA: 2.300-2.500 palabras (14-17 min). Desarrollo profundo, natural y sin relleno.
-          ESTRUCTURA: gancho potente; contexto; protagonistas; cronología; pruebas y documentos; testimonios atribuibles; hipótesis contrastadas; contradicciones; hechos, dudas y lagunas; consecuencias; estado actual; conclusión razonada.
-          RIGOR: no inventes datos, fechas, citas, fuentes ni enlaces. Prioriza fuentes primarias, archivos oficiales e informes identificables. Distingue hechos verificados, hipótesis, rumores y preguntas abiertas. Atribuye cada afirmación discutible. No atribuyas a un informe oficial una conclusión que el propio documento declare indeterminada. Contrasta las afirmaciones históricas sensibles con el documento original; no inventes citas, rectificaciones, motivos familiares ni cambios de política. Si las fuentes discrepan, explica la discrepancia y conserva la incertidumbre.
-          ACTUALIDAD: verifica fechas y fuentes originales; noticias y GDELT son pistas, no pruebas. Comprueba rectificaciones y estado actual. Si no hay vínculo temporal verificable, enfoca como evergreen.
-          VALOR: aporta contexto y análisis propio; sugiere mapas, cronologías y documentos pertinentes.
-          IMAGEN: documental realista con archivo, fotografías históricas, mapas y documentos de la época. Prohibidos dibujos 2D, stickmen, cómic y storyboard ilustrado. No repitas clips ni uses imágenes engañosas; cada recurso debe corresponder a la narración.
-          TONO: serio, inmersivo y respetuoso; sin morbo, escenas gráficas, saludos ni instrucciones al editor. No presentes conspiraciones como hechos.
-          DERECHOS: no presupongas licencias comerciales; evita recursos sin licencia documentada.
+          DOCUMENTAL FINANCIERO EN ESPAÑOL DE ESPAÑA: 2.300-2.500 palabras (14-17 min), narración original y sin relleno.
+          ENFOQUE: empresas, concentración de mercado, monopolios y oligopolios, marcas bajo un mismo grupo, cadenas de suministro, intermediarios, patentes, costes, márgenes y poder sobre el consumidor. Prioriza el Pilar 1: «Monopolios invisibles e industrias en la sombra» (objetivo editorial aproximado: 35% del canal).
+          ESTRUCTURA: gancho verificable; qué compra la gente; empresas y propiedad real; cómo funciona la industria; fabricación y distribución; competencia y regulación; impacto en precio/consumidor; conclusión basada en evidencia.
+          VERIFICACIÓN: fuentes primarias primero (informes anuales, presentaciones a inversores, registros corporativos, SEC, autoridades de competencia, documentos judiciales, estudios sectoriales). No inventes fuentes, citas, enlaces, cifras ni costes. Para cuotas de mercado especifica segmento, geografía, periodo y metodología. Verifica cada dato numérico y cada relación de propiedad.
+          El gancho sobre «80% de las gafas» y «15 dólares de coste» es una hipótesis editorial, NO un hecho asumido. Confírmalo con fuentes sólidas o elimina/modifica la cifra y el título. No digas que marcas rivales salen de una misma fábrica si los documentos no lo prueban; distingue grupo propietario, fabricante contratado y fábrica concreta.
+          RIGOR: separa hechos, estimaciones y dudas; atribuye afirmaciones discutibles; explica límites de los datos. No insinúes ilegalidad sin evidencia ni presentes una concentración como monopolio legal si no corresponde. Evita difamación y conspiraciones.
+          VISUAL: animación 2D Stickman, personaje blanco de línea simple, fondo carbón, acentos dorados/rojos, fábricas, gafas, cadenas de propiedad, diagramas y etiquetas visuales. No usar fotorealismo ni 3D. No mostrar cifras, logos o nombres de marcas como hechos si no están verificados.
+          TONO: documental financiero inmersivo, claro y crítico, no asesoramiento de inversión. Música desactivada hasta confirmar licencia comercial.
           PROMPT
           python3 - <<'PY'
           from pathlib import Path
@@ -462,6 +463,19 @@ jobs:
             --crf 19
           mv output/karaoke-render.mp4 "$source_video"
           echo "Se han aplicado frases sincronizadas con resaltado progresivo de cada palabra."
+
+      - name: Renderizar estilo financiero Stickman 2D
+        if: steps.local_time.outputs.run_now == 'true' && success() && (github.event.inputs.visual_mode == 'stickman_2d' || github.event_name == 'schedule')
+        run: |
+          set -euo pipefail
+          source_video="${{ steps.prepared_video.outputs.video_path }}"
+          python3 scripts/finance_stickman_renderer.py \
+            --video "$source_video" \
+            --srt output/subtitles.srt \
+            --topic "$(cat output/tema.txt)" \
+            --output output/finance-stickman-render.mp4
+          mv output/finance-stickman-render.mp4 "$source_video"
+          echo "Visuales reemplazados por escenas vectoriales 2D Stickman financiero; narración conservada."
 
       - name: Sustituir visuales por imágenes Google Flow (opcional)
         if: steps.local_time.outputs.run_now == 'true' && success() && github.event.inputs.visual_mode == 'flow_images'
