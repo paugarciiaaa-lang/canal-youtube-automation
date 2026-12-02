@@ -115,23 +115,7 @@ Ideas ya existentes/usadas: {json.dumps([x.get("video_subject") for x in topics]
 Temas pendientes: {json.dumps([x.get("title") for x in fresh],ensure_ascii=False)}
 Titulares recientes (pistas, no hechos): {json.dumps(news[:35],ensure_ascii=False)}
 Devuelve SOLO JSON válido: {{"items":[{{"id":"slug_unico","video_subject":"Título documental claro","pillar_id":"pillar_1_hidden_monopolies|other_finance","timeliness_type":"recent_update|anniversary|evergreen","timeliness_reason":"motivo; vacío si evergreen","research_leads":["consulta concreta 1","consulta concreta 2"],"source_urls":["URL exacta si procede"],"checked_on":"{TODAY}","status":"queued"}}]}}.
-No reutilices casos de la lista. Para actualidad, fecha y URL deben proceder de titulares suministrados. Verifica cifras y acusaciones antes de usarlas en el título."""Eres editor documental de Caspitas, canal español sobre misterios reales, desapariciones,
-enigmas históricos, arqueología, expediciones y sucesos documentados.
-Fecha de publicación local: {TODAY} (Europe/Madrid).
-Crea 20 ideas NUEVAS y no repetidas. Prioriza una noticia reciente o efeméride SOLO si los titulares
-aportados permiten una conexión temporal real. GDELT es únicamente descubrimiento: no es prueba.
-No afirmes que un caso está resuelto/abierto ni detalles que no aparezcan en fuentes. Si no hay
-novedad sólida, usa temas evergreen y marca timeliness_type=evergreen. Nada de rumores virales,
-conspiraciones como hechos ni especulación sobre personas vivas.
-Ideas ya existentes/usadas: {json.dumps([x.get('video_subject') for x in topics],ensure_ascii=False)}
-Temas pendientes: {json.dumps([x.get('title') for x in fresh],ensure_ascii=False)}
-Titulares recientes para descubrir posibles líneas (no los trates como hechos verificados):
-{json.dumps(news[:35],ensure_ascii=False)}
-Devuelve SOLO JSON válido: {{"items":[{{"id":"slug_unico","video_subject":"Título documental claro",
-"timeliness_type":"recent_update|anniversary|evergreen","timeliness_reason":"por qué encaja con la fecha; vacío si evergreen",
-"research_leads":["consulta concreta 1","consulta concreta 2"],"source_urls":["URL exacta de noticia si procede"],
-"checked_on":"{TODAY}","status":"queued"}}]}}.
-No reutilices casos de la lista. Para actualidad, fecha y URL deben proceder de los titulares suministrados."""
+No reutilices casos de la lista. Para actualidad, fecha y URL deben proceder de titulares suministrados. Verifica cifras y acusaciones antes de usarlas en el título.
         try:
             obj=clean_json(ask_model(prompt))
             proposals=obj.get("items",[])
