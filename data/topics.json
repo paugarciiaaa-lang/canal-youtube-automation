@@ -1,126 +1,102 @@
 [
   {
-    "id": "db_cooper",
-    "video_subject": "El misterio de D.B. Cooper: el secuestrador que saltó de un avión con 200.000 dólares y desapareció."
+    "id": "eyewear_hidden_monopoly",
+    "video_subject": "Cómo UNA sola empresa controla el 80% de las gafas del mundo (y pagas $300 por plástico)",
+    "pillar_id": "pillar_1_hidden_monopolies"
   },
   {
-    "id": "flight_19",
-    "video_subject": "Vuelo 19: cinco aviones militares desaparecieron sobre el Triángulo de las Bermudas en 1945."
+    "id": "eyewear_brand_ownership",
+    "video_subject": "Ray-Ban, Oakley y otras marcas: quién es dueño de quién en la industria de las gafas",
+    "pillar_id": "pillar_1_hidden_monopolies"
   },
   {
-    "id": "amelia_earhart",
-    "video_subject": "Amelia Earhart: la desaparición de la aviadora durante su vuelo alrededor del mundo."
+    "id": "euv_lithography_concentration",
+    "video_subject": "La máquina que casi nadie conoce y que es clave para fabricar chips avanzados",
+    "pillar_id": "pillar_1_hidden_monopolies"
   },
   {
-    "id": "lars_mittank",
-    "video_subject": "Lars Mittank: el turista que salió corriendo de un aeropuerto búlgaro y nunca volvió a aparecer."
+    "id": "ticketing_market_power",
+    "video_subject": "Por qué comprar una entrada puede depender de un pequeño número de empresas",
+    "pillar_id": "pillar_1_hidden_monopolies"
   },
   {
-    "id": "roanoke",
-    "video_subject": "La colonia perdida de Roanoke: qué ocurrió con los colonos que desaparecieron en el siglo XVI."
+    "id": "payment_processing_fees",
+    "video_subject": "Quién cobra cada vez que pagas con tarjeta: la cadena invisible de los pagos",
+    "pillar_id": "pillar_1_hidden_monopolies"
   },
   {
-    "id": "dyatlov_pass",
-    "video_subject": "El paso Dyatlov: qué sabemos realmente de la expedición que murió en los Urales en 1959."
+    "id": "private_label_manufacturing",
+    "video_subject": "Quién fabrica realmente los productos baratos que venden los supermercados",
+    "pillar_id": "pillar_1_hidden_monopolies"
   },
   {
-    "id": "somerton_man",
-    "video_subject": "El hombre de Somerton: el extraño cadáver hallado en una playa australiana y las incógnitas que dejó."
+    "id": "beauty_conglomerates",
+    "video_subject": "Las marcas de belleza que parecen rivales, pero comparten grandes grupos empresariales",
+    "pillar_id": "pillar_1_hidden_monopolies"
   },
   {
-    "id": "isdal_woman",
-    "video_subject": "La mujer de Isdal: las pistas, identidades falsas y preguntas de un caso sin resolver en Noruega."
+    "id": "bottled_water_ownership",
+    "video_subject": "Las marcas de agua embotellada y los grupos que hay detrás",
+    "pillar_id": "pillar_1_hidden_monopolies"
   },
   {
-    "id": "mary_celeste",
-    "video_subject": "El Mary Celeste: el barco encontrado a la deriva sin su tripulación en 1872."
+    "id": "hearing_aid_market",
+    "video_subject": "Por qué el mercado de audífonos está dominado por unos pocos grandes grupos",
+    "pillar_id": "pillar_1_hidden_monopolies"
   },
   {
-    "id": "flannan_isles",
-    "video_subject": "El faro de las islas Flannan: la desaparición de los tres fareros en 1900."
+    "id": "perfume_supply_chain",
+    "video_subject": "Cómo se fabrica un perfume y quién controla sus ingredientes y distribución",
+    "pillar_id": "pillar_1_hidden_monopolies"
   },
   {
-    "id": "yuba_county_five",
-    "video_subject": "Los cinco de Yuba County: la excursión que terminó en una de las desapariciones más desconcertantes de EE. UU."
+    "id": "cloud_infrastructure_concentration",
+    "video_subject": "La infraestructura invisible que sostiene gran parte de internet",
+    "pillar_id": "pillar_1_hidden_monopolies"
   },
   {
-    "id": "sodder_children",
-    "video_subject": "Los niños Sodder: el incendio de 1945 y la familia que nunca dejó de buscar respuestas."
+    "id": "shipping_alliances",
+    "video_subject": "Las alianzas navieras que mueven buena parte del comercio mundial",
+    "pillar_id": "pillar_1_hidden_monopolies"
   },
   {
-    "id": "beaumont_children",
-    "video_subject": "Los niños Beaumont: la desaparición de tres hermanos en una playa australiana en 1966."
+    "id": "detergent_brand_groups",
+    "video_subject": "Las marcas de detergente que compiten en el supermercado y sus propietarios",
+    "pillar_id": "pillar_1_hidden_monopolies"
   },
   {
-    "id": "hinterkaifeck",
-    "video_subject": "Hinterkaifeck: el asesinato de una familia en una granja aislada de Baviera en 1922."
+    "id": "aircraft_supplier_dependencies",
+    "video_subject": "Las piezas de avión que dependen de proveedores muy especializados",
+    "pillar_id": "pillar_1_hidden_monopolies"
   },
   {
-    "id": "lead_masks",
-    "video_subject": "El caso de las máscaras de plomo: dos hombres hallados muertos en una colina de Brasil."
+    "id": "sportswear_brand_licensing",
+    "video_subject": "Quién gana dinero cuando compras una camiseta de un equipo",
+    "pillar_id": "pillar_1_hidden_monopolies"
   },
   {
-    "id": "khamar_daban",
-    "video_subject": "Khamar-Daban: la tragedia de una expedición en Siberia y el testimonio de la única superviviente."
+    "id": "fast_fashion_supply_chain",
+    "video_subject": "La cadena de proveedores que hace posible la moda ultrarrápida",
+    "pillar_id": "pillar_1_hidden_monopolies"
   },
   {
-    "id": "valentich",
-    "video_subject": "Frederick Valentich: el piloto que desapareció durante una comunicación inquietante en 1978."
+    "id": "packaging_industry",
+    "video_subject": "La industria del envase: las empresas que están detrás de casi todo lo que compras",
+    "pillar_id": "pillar_1_hidden_monopolies"
   },
   {
-    "id": "oak_island",
-    "video_subject": "La isla del Roble: siglos de excavaciones en busca de un supuesto tesoro enterrado."
+    "id": "smartphone_camera_sensors",
+    "video_subject": "Quién fabrica los sensores de cámara que usan muchos móviles",
+    "pillar_id": "pillar_1_hidden_monopolies"
   },
   {
-    "id": "voynich",
-    "video_subject": "El manuscrito Voynich: el libro ilustrado que sigue desafiando a lingüistas e historiadores."
+    "id": "pet_food_private_labels",
+    "video_subject": "Quién fabrica la comida para mascotas que venden distintas marcas",
+    "pillar_id": "pillar_1_hidden_monopolies"
   },
   {
-    "id": "princes_tower",
-    "video_subject": "Los príncipes de la Torre: qué pudo ocurrir con los dos herederos desaparecidos de Inglaterra."
-  },
-  {
-    "id": "springfield_three",
-    "video_subject": "Las tres mujeres de Springfield: la desaparición de una madre y dos jóvenes en 1992."
-  },
-  {
-    "id": "asha_degree",
-    "video_subject": "Asha Degree: la niña que salió de casa de madrugada y desapareció en Carolina del Norte."
-  },
-  {
-    "id": "maura_murray",
-    "video_subject": "Maura Murray: la estudiante que desapareció tras un accidente de coche en una carretera rural."
-  },
-  {
-    "id": "brandon_swanson",
-    "video_subject": "Brandon Swanson: la llamada telefónica que terminó abruptamente durante una búsqueda nocturna."
-  },
-  {
-    "id": "max_headroom",
-    "video_subject": "La intrusión de Max Headroom: quién interrumpió las emisiones de televisión de Chicago en 1987."
-  },
-  {
-    "id": "wow_signal",
-    "video_subject": "La señal Wow!: la misteriosa transmisión de radio detectada desde el espacio en 1977."
-  },
-  {
-    "id": "phaistos_disc",
-    "video_subject": "El disco de Festos: el objeto arqueológico con símbolos que todavía no se han descifrado."
-  },
-  {
-    "id": "lost_dutchman",
-    "video_subject": "La mina del Holandés Perdido: el origen de la leyenda y las expediciones en las Superstition Mountains."
-  },
-  {
-    "id": "keddie_cabin",
-    "video_subject": "Los asesinatos de Keddie: el crimen de una cabaña en California y las preguntas que siguen abiertas."
-  },
-  {
-    "id": "bennington_triangle",
-    "video_subject": "El triángulo de Bennington: desapariciones, testimonios y leyendas de Vermont."
-  },
-  {
-    "id": "franklin_expedition",
-    "video_subject": "La expedición de Franklin: los barcos perdidos y las pistas halladas en el Ártico."
+    "id": "corporate_acquisitions_hidden_brands",
+    "video_subject": "Cómo una empresa puede comprar marcas sin que el consumidor lo note",
+    "pillar_id": "pillar_1_hidden_monopolies"
   }
 ]
