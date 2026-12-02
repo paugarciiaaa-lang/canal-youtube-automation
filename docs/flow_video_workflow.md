@@ -123,7 +123,7 @@ Usar la plantilla de `prompts/flow_scene_prompt_template.md`. El prompt debe des
 5. Añadir tarjetas de capítulo y timestamps.
 6. Añadir gráficos animados en edición: precio frente a coste, árbol de propiedad, mapa de cadena de suministro, concentración de mercado o flujo de dinero. Cada cifra debe estar enlazada a una fuente del dossier.
 7. Añadir palabras clave y rótulos en edición, sincronizados y legibles. Nunca confiar en texto generado por imagen/video.
-8. Música y efectos: música de fondo sutil solo con licencia comercial documentada; SFX ocasionales (caja registradora, pasos, maquinaria, papel, transición) sin tapar la voz. La música sigue desactivada en el workflow actual hasta resolver la licencia.
+8. Música y efectos: música de fondo sutil solo con licencia comercial documentada; SFX ocasionales (caja registradora, pasos, maquinaria, papel, transición) sin tapar la voz. En el montaje GitHub, coloca una pista licenciada como `music.mp3` (mezcla por defecto al 10%) y programa efectos en `sfx.csv` con sus tiempos y volumen. Si no añades archivos, el montaje sale sin música ni SFX.
 9. Mantener movimiento: paneos, zooms lentos, parallax, animación de elementos y gestos. Evitar una sucesión de imágenes inmóviles.
 
 ## 8. Control de calidad antes de exportar
@@ -153,4 +153,4 @@ Usar la plantilla de `prompts/flow_scene_prompt_template.md`. El prompt debe des
 
 ## 9. Estado de integración
 
-Este documento define el procedimiento de producción en Flow. No automatiza el navegador ni genera clips dentro de Flow desde GitHub Actions. El workflow actual de GitHub sigue generando un documental largo con su renderer; el uso de Flow requiere generar y descargar clips manualmente y montarlos con la narración. La automatización de Flow solo debe declararse cuando exista una integración/API oficial y comprobada.
+El workflow de producción es semiautomático: Flow se opera manualmente, pero GitHub ya tiene una acción separada para montar los clips descargados, la narración, subtítulos opcionales, música licenciada opcional y SFX con marcas de tiempo. No automatiza el navegador ni genera clips dentro de Flow. La generación de clips sigue siendo manual; el montaje no publica en YouTube.
