@@ -87,3 +87,10 @@ La generación dentro de Flow sigue siendo manual: Google AI Pro no proporciona 
 El perfil editorial está en `data/channel_profile_finance.json` y la guía del Pilar 1 en [docs/finance_pillar_1.md](docs/finance_pillar_1.md). El objetivo editorial de «Monopolios invisibles e industrias en la sombra» es aproximadamente el 35% del calendario. El tema piloto de las gafas está marcado como pendiente de verificación: el sistema no debe asumir que el 80%, el coste de 15 dólares ni la afirmación de una fábrica común son hechos.
 
 El workflow manual permite elegir `stickman_2d` (predeterminado), `stock` o `flow_images`. En las ejecuciones programadas se aplica el renderer Stickman 2D financiero automáticamente.
+
+
+## Nuevo workflow Google Flow — Stickman financiero
+
+La guía de producción de clips animados con el personaje recurrente aprobado está en [docs/flow_video_workflow.md](docs/flow_video_workflow.md). Incluye investigación previa, guion por capítulos, storyboard, continuidad con fotogramas de referencia, montaje, gráficos verificados y control de calidad. Usa [prompts/flow_scene_prompt_template.md](prompts/flow_scene_prompt_template.md) para cada clip y [docs/flow_episode_package_template.md](docs/flow_episode_package_template.md) para preparar el paquete del episodio.
+
+**Importante:** Flow se opera manualmente; este repositorio no automatiza su navegador ni genera clips dentro de Google Flow. La guía separa una prueba visual corta de la generación de documentales largos para evitar ejecutar todo el pipeline al probar el estilo.
