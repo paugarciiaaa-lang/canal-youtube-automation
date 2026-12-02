@@ -1,0 +1,304 @@
+{
+  "items": [
+    {
+      "id": "eyewear_hidden_monopoly",
+      "title": "Cómo UNA sola empresa controla el 80% de las gafas del mundo (y pagas $300 por plástico)",
+      "video_subject": "Cómo UNA sola empresa controla el 80% de las gafas del mundo (y pagas $300 por plástico)",
+      "pillar_id": "pillar_1_hidden_monopolies",
+      "timeliness_type": "evergreen",
+      "timeliness_reason": "Tema de investigación empresarial evergreen; verificar fuentes y datos antes del guion.",
+      "research_leads": [
+        "Cómo UNA sola empresa controla el 80% de las gafas del mundo (y pagas $300 por plástico) informe anual propietario grupo empresarial",
+        "Cómo UNA sola empresa controla el 80% de las gafas del mundo (y pagas $300 por plástico) autoridad de competencia cuota de mercado"
+      ],
+      "source_urls": [],
+      "checked_on": "",
+      "status": "queued"
+    },
+    {
+      "id": "eyewear_brand_ownership",
+      "title": "Ray-Ban, Oakley y otras marcas: quién es dueño de quién en la industria de las gafas",
+      "video_subject": "Ray-Ban, Oakley y otras marcas: quién es dueño de quién en la industria de las gafas",
+      "pillar_id": "pillar_1_hidden_monopolies",
+      "timeliness_type": "evergreen",
+      "timeliness_reason": "Tema de investigación empresarial evergreen; verificar fuentes y datos antes del guion.",
+      "research_leads": [
+        "Ray-Ban, Oakley y otras marcas: quién es dueño de quién en la industria de las gafas informe anual propietario grupo empresarial",
+        "Ray-Ban, Oakley y otras marcas: quién es dueño de quién en la industria de las gafas autoridad de competencia cuota de mercado"
+      ],
+      "source_urls": [],
+      "checked_on": "",
+      "status": "queued"
+    },
+    {
+      "id": "euv_lithography_concentration",
+      "title": "La máquina que casi nadie conoce y que es clave para fabricar chips avanzados",
+      "video_subject": "La máquina que casi nadie conoce y que es clave para fabricar chips avanzados",
+      "pillar_id": "pillar_1_hidden_monopolies",
+      "timeliness_type": "evergreen",
+      "timeliness_reason": "Tema de investigación empresarial evergreen; verificar fuentes y datos antes del guion.",
+      "research_leads": [
+        "La máquina que casi nadie conoce y que es clave para fabricar chips avanzados informe anual propietario grupo empresarial",
+        "La máquina que casi nadie conoce y que es clave para fabricar chips avanzados autoridad de competencia cuota de mercado"
+      ],
+      "source_urls": [],
+      "checked_on": "",
+      "status": "queued"
+    },
+    {
+      "id": "ticketing_market_power",
+      "title": "Por qué comprar una entrada puede depender de un pequeño número de empresas",
+      "video_subject": "Por qué comprar una entrada puede depender de un pequeño número de empresas",
+      "pillar_id": "pillar_1_hidden_monopolies",
+      "timeliness_type": "evergreen",
+      "timeliness_reason": "Tema de investigación empresarial evergreen; verificar fuentes y datos antes del guion.",
+      "research_leads": [
+        "Por qué comprar una entrada puede depender de un pequeño número de empresas informe anual propietario grupo empresarial",
+        "Por qué comprar una entrada puede depender de un pequeño número de empresas autoridad de competencia cuota de mercado"
+      ],
+      "source_urls": [],
+      "checked_on": "",
+      "status": "queued"
+    },
+    {
+      "id": "payment_processing_fees",
+      "title": "Quién cobra cada vez que pagas con tarjeta: la cadena invisible de los pagos",
+      "video_subject": "Quién cobra cada vez que pagas con tarjeta: la cadena invisible de los pagos",
+      "pillar_id": "pillar_1_hidden_monopolies",
+      "timeliness_type": "evergreen",
+      "timeliness_reason": "Tema de investigación empresarial evergreen; verificar fuentes y datos antes del guion.",
+      "research_leads": [
+        "Quién cobra cada vez que pagas con tarjeta: la cadena invisible de los pagos informe anual propietario grupo empresarial",
+        "Quién cobra cada vez que pagas con tarjeta: la cadena invisible de los pagos autoridad de competencia cuota de mercado"
+      ],
+      "source_urls": [],
+      "checked_on": "",
+      "status": "queued"
+    },
+    {
+      "id": "private_label_manufacturing",
+      "title": "Quién fabrica realmente los productos baratos que venden los supermercados",
+      "video_subject": "Quién fabrica realmente los productos baratos que venden los supermercados",
+      "pillar_id": "pillar_1_hidden_monopolies",
+      "timeliness_type": "evergreen",
+      "timeliness_reason": "Tema de investigación empresarial evergreen; verificar fuentes y datos antes del guion.",
+      "research_leads": [
+        "Quién fabrica realmente los productos baratos que venden los supermercados informe anual propietario grupo empresarial",
+        "Quién fabrica realmente los productos baratos que venden los supermercados autoridad de competencia cuota de mercado"
+      ],
+      "source_urls": [],
+      "checked_on": "",
+      "status": "queued"
+    },
+    {
+      "id": "beauty_conglomerates",
+      "title": "Las marcas de belleza que parecen rivales, pero comparten grandes grupos empresariales",
+      "video_subject": "Las marcas de belleza que parecen rivales, pero comparten grandes grupos empresariales",
+      "pillar_id": "pillar_1_hidden_monopolies",
+      "timeliness_type": "evergreen",
+      "timeliness_reason": "Tema de investigación empresarial evergreen; verificar fuentes y datos antes del guion.",
+      "research_leads": [
+        "Las marcas de belleza que parecen rivales, pero comparten grandes grupos empresariales informe anual propietario grupo empresarial",
+        "Las marcas de belleza que parecen rivales, pero comparten grandes grupos empresariales autoridad de competencia cuota de mercado"
+      ],
+      "source_urls": [],
+      "checked_on": "",
+      "status": "queued"
+    },
+    {
+      "id": "bottled_water_ownership",
+      "title": "Las marcas de agua embotellada y los grupos que hay detrás",
+      "video_subject": "Las marcas de agua embotellada y los grupos que hay detrás",
+      "pillar_id": "pillar_1_hidden_monopolies",
+      "timeliness_type": "evergreen",
+      "timeliness_reason": "Tema de investigación empresarial evergreen; verificar fuentes y datos antes del guion.",
+      "research_leads": [
+        "Las marcas de agua embotellada y los grupos que hay detrás informe anual propietario grupo empresarial",
+        "Las marcas de agua embotellada y los grupos que hay detrás autoridad de competencia cuota de mercado"
+      ],
+      "source_urls": [],
+      "checked_on": "",
+      "status": "queued"
+    },
+    {
+      "id": "hearing_aid_market",
+      "title": "Por qué el mercado de audífonos está dominado por unos pocos grandes grupos",
+      "video_subject": "Por qué el mercado de audífonos está dominado por unos pocos grandes grupos",
+      "pillar_id": "pillar_1_hidden_monopolies",
+      "timeliness_type": "evergreen",
+      "timeliness_reason": "Tema de investigación empresarial evergreen; verificar fuentes y datos antes del guion.",
+      "research_leads": [
+        "Por qué el mercado de audífonos está dominado por unos pocos grandes grupos informe anual propietario grupo empresarial",
+        "Por qué el mercado de audífonos está dominado por unos pocos grandes grupos autoridad de competencia cuota de mercado"
+      ],
+      "source_urls": [],
+      "checked_on": "",
+      "status": "queued"
+    },
+    {
+      "id": "perfume_supply_chain",
+      "title": "Cómo se fabrica un perfume y quién controla sus ingredientes y distribución",
+      "video_subject": "Cómo se fabrica un perfume y quién controla sus ingredientes y distribución",
+      "pillar_id": "pillar_1_hidden_monopolies",
+      "timeliness_type": "evergreen",
+      "timeliness_reason": "Tema de investigación empresarial evergreen; verificar fuentes y datos antes del guion.",
+      "research_leads": [
+        "Cómo se fabrica un perfume y quién controla sus ingredientes y distribución informe anual propietario grupo empresarial",
+        "Cómo se fabrica un perfume y quién controla sus ingredientes y distribución autoridad de competencia cuota de mercado"
+      ],
+      "source_urls": [],
+      "checked_on": "",
+      "status": "queued"
+    },
+    {
+      "id": "cloud_infrastructure_concentration",
+      "title": "La infraestructura invisible que sostiene gran parte de internet",
+      "video_subject": "La infraestructura invisible que sostiene gran parte de internet",
+      "pillar_id": "pillar_1_hidden_monopolies",
+      "timeliness_type": "evergreen",
+      "timeliness_reason": "Tema de investigación empresarial evergreen; verificar fuentes y datos antes del guion.",
+      "research_leads": [
+        "La infraestructura invisible que sostiene gran parte de internet informe anual propietario grupo empresarial",
+        "La infraestructura invisible que sostiene gran parte de internet autoridad de competencia cuota de mercado"
+      ],
+      "source_urls": [],
+      "checked_on": "",
+      "status": "queued"
+    },
+    {
+      "id": "shipping_alliances",
+      "title": "Las alianzas navieras que mueven buena parte del comercio mundial",
+      "video_subject": "Las alianzas navieras que mueven buena parte del comercio mundial",
+      "pillar_id": "pillar_1_hidden_monopolies",
+      "timeliness_type": "evergreen",
+      "timeliness_reason": "Tema de investigación empresarial evergreen; verificar fuentes y datos antes del guion.",
+      "research_leads": [
+        "Las alianzas navieras que mueven buena parte del comercio mundial informe anual propietario grupo empresarial",
+        "Las alianzas navieras que mueven buena parte del comercio mundial autoridad de competencia cuota de mercado"
+      ],
+      "source_urls": [],
+      "checked_on": "",
+      "status": "queued"
+    },
+    {
+      "id": "detergent_brand_groups",
+      "title": "Las marcas de detergente que compiten en el supermercado y sus propietarios",
+      "video_subject": "Las marcas de detergente que compiten en el supermercado y sus propietarios",
+      "pillar_id": "pillar_1_hidden_monopolies",
+      "timeliness_type": "evergreen",
+      "timeliness_reason": "Tema de investigación empresarial evergreen; verificar fuentes y datos antes del guion.",
+      "research_leads": [
+        "Las marcas de detergente que compiten en el supermercado y sus propietarios informe anual propietario grupo empresarial",
+        "Las marcas de detergente que compiten en el supermercado y sus propietarios autoridad de competencia cuota de mercado"
+      ],
+      "source_urls": [],
+      "checked_on": "",
+      "status": "queued"
+    },
+    {
+      "id": "aircraft_supplier_dependencies",
+      "title": "Las piezas de avión que dependen de proveedores muy especializados",
+      "video_subject": "Las piezas de avión que dependen de proveedores muy especializados",
+      "pillar_id": "pillar_1_hidden_monopolies",
+      "timeliness_type": "evergreen",
+      "timeliness_reason": "Tema de investigación empresarial evergreen; verificar fuentes y datos antes del guion.",
+      "research_leads": [
+        "Las piezas de avión que dependen de proveedores muy especializados informe anual propietario grupo empresarial",
+        "Las piezas de avión que dependen de proveedores muy especializados autoridad de competencia cuota de mercado"
+      ],
+      "source_urls": [],
+      "checked_on": "",
+      "status": "queued"
+    },
+    {
+      "id": "sportswear_brand_licensing",
+      "title": "Quién gana dinero cuando compras una camiseta de un equipo",
+      "video_subject": "Quién gana dinero cuando compras una camiseta de un equipo",
+      "pillar_id": "pillar_1_hidden_monopolies",
+      "timeliness_type": "evergreen",
+      "timeliness_reason": "Tema de investigación empresarial evergreen; verificar fuentes y datos antes del guion.",
+      "research_leads": [
+        "Quién gana dinero cuando compras una camiseta de un equipo informe anual propietario grupo empresarial",
+        "Quién gana dinero cuando compras una camiseta de un equipo autoridad de competencia cuota de mercado"
+      ],
+      "source_urls": [],
+      "checked_on": "",
+      "status": "queued"
+    },
+    {
+      "id": "fast_fashion_supply_chain",
+      "title": "La cadena de proveedores que hace posible la moda ultrarrápida",
+      "video_subject": "La cadena de proveedores que hace posible la moda ultrarrápida",
+      "pillar_id": "pillar_1_hidden_monopolies",
+      "timeliness_type": "evergreen",
+      "timeliness_reason": "Tema de investigación empresarial evergreen; verificar fuentes y datos antes del guion.",
+      "research_leads": [
+        "La cadena de proveedores que hace posible la moda ultrarrápida informe anual propietario grupo empresarial",
+        "La cadena de proveedores que hace posible la moda ultrarrápida autoridad de competencia cuota de mercado"
+      ],
+      "source_urls": [],
+      "checked_on": "",
+      "status": "queued"
+    },
+    {
+      "id": "packaging_industry",
+      "title": "La industria del envase: las empresas que están detrás de casi todo lo que compras",
+      "video_subject": "La industria del envase: las empresas que están detrás de casi todo lo que compras",
+      "pillar_id": "pillar_1_hidden_monopolies",
+      "timeliness_type": "evergreen",
+      "timeliness_reason": "Tema de investigación empresarial evergreen; verificar fuentes y datos antes del guion.",
+      "research_leads": [
+        "La industria del envase: las empresas que están detrás de casi todo lo que compras informe anual propietario grupo empresarial",
+        "La industria del envase: las empresas que están detrás de casi todo lo que compras autoridad de competencia cuota de mercado"
+      ],
+      "source_urls": [],
+      "checked_on": "",
+      "status": "queued"
+    },
+    {
+      "id": "smartphone_camera_sensors",
+      "title": "Quién fabrica los sensores de cámara que usan muchos móviles",
+      "video_subject": "Quién fabrica los sensores de cámara que usan muchos móviles",
+      "pillar_id": "pillar_1_hidden_monopolies",
+      "timeliness_type": "evergreen",
+      "timeliness_reason": "Tema de investigación empresarial evergreen; verificar fuentes y datos antes del guion.",
+      "research_leads": [
+        "Quién fabrica los sensores de cámara que usan muchos móviles informe anual propietario grupo empresarial",
+        "Quién fabrica los sensores de cámara que usan muchos móviles autoridad de competencia cuota de mercado"
+      ],
+      "source_urls": [],
+      "checked_on": "",
+      "status": "queued"
+    },
+    {
+      "id": "pet_food_private_labels",
+      "title": "Quién fabrica la comida para mascotas que venden distintas marcas",
+      "video_subject": "Quién fabrica la comida para mascotas que venden distintas marcas",
+      "pillar_id": "pillar_1_hidden_monopolies",
+      "timeliness_type": "evergreen",
+      "timeliness_reason": "Tema de investigación empresarial evergreen; verificar fuentes y datos antes del guion.",
+      "research_leads": [
+        "Quién fabrica la comida para mascotas que venden distintas marcas informe anual propietario grupo empresarial",
+        "Quién fabrica la comida para mascotas que venden distintas marcas autoridad de competencia cuota de mercado"
+      ],
+      "source_urls": [],
+      "checked_on": "",
+      "status": "queued"
+    },
+    {
+      "id": "corporate_acquisitions_hidden_brands",
+      "title": "Cómo una empresa puede comprar marcas sin que el consumidor lo note",
+      "video_subject": "Cómo una empresa puede comprar marcas sin que el consumidor lo note",
+      "pillar_id": "pillar_1_hidden_monopolies",
+      "timeliness_type": "evergreen",
+      "timeliness_reason": "Tema de investigación empresarial evergreen; verificar fuentes y datos antes del guion.",
+      "research_leads": [
+        "Cómo una empresa puede comprar marcas sin que el consumidor lo note informe anual propietario grupo empresarial",
+        "Cómo una empresa puede comprar marcas sin que el consumidor lo note autoridad de competencia cuota de mercado"
+      ],
+      "source_urls": [],
+      "checked_on": "",
+      "status": "queued"
+    }
+  ]
+}
