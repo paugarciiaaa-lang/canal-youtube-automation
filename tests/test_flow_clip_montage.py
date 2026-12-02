@@ -34,7 +34,7 @@ class FlowClipMontageTests(unittest.TestCase):
             root = Path(tmp)
             (root / "cash.mp3").write_bytes(b"placeholder")
             manifest = root / "sfx.csv"
-            manifest.write_text("file,start_seconds,volume\\ncash.mp3,12.5,0.3\\n", encoding="utf-8")
+            manifest.write_text("file,start_seconds,volume\ncash.mp3,12.5,0.3\n", encoding="utf-8")
             entries = MODULE.read_sfx_manifest(manifest)
             self.assertEqual(len(entries), 1)
             self.assertEqual(entries[0]["start_seconds"], 12.5)
@@ -46,7 +46,7 @@ class FlowClipMontageTests(unittest.TestCase):
             root = Path(tmp)
             (root / "cash.mp3").write_bytes(b"placeholder")
             manifest = root / "sfx.csv"
-            manifest.write_text("file,start_seconds,volume\\ncash.mp3,0,3\\n", encoding="utf-8")
+            manifest.write_text("file,start_seconds,volume\ncash.mp3,0,3\n", encoding="utf-8")
             with self.assertRaises(ValueError):
                 MODULE.read_sfx_manifest(manifest)
 
