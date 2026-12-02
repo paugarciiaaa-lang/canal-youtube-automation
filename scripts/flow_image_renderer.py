@@ -55,7 +55,6 @@ def escape_filter_path(path: Path) -> str:
 def build_ffmpeg_command(video: Path, srt: Path, images: list[Path],
                          output: Path, duration: float) -> list[str]:
     segment = duration / len(images)
-    frames = max(1, round(segment * FPS))
     args = ["ffmpeg", "-y", "-i", str(video)]
     for image in images:
         args += ["-loop", "1", "-framerate", str(FPS), "-t", f"{segment:.6f}", "-i", str(image)]
@@ -69,7 +68,7 @@ def build_ffmpeg_command(video: Path, srt: Path, images: list[Path],
             f"crop={WIDTH}:{HEIGHT},"
             f"zoompan=z='min(zoom+0.00012,1.08)':"
             f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
-            f"d={frames}:s={WIDTH}x{HEIGHT}:fps={FPS},"
+            f"d=1:s={WIDTH}x{HEIGHT}:fps={FPS},"
             f"setsar=1,format=yuv420p[{label}]"
         )
         labels.append(f"[{label}]")
