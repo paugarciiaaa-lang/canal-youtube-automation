@@ -3,13 +3,12 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import re
-import shutil
 import subprocess
 import tempfile
 from pathlib import Path
-
 
 VIDEO_EXTS = {".mp4", ".mov", ".mkv", ".webm", ".m4v"}
 
@@ -33,18 +32,50 @@ def probe_duration(path: Path) -> float:
     return float(result.stdout.strip())
 
 
+def read_sfx_manifest(manifest: Path | None) -> list[dict]:
+    if manifest is None:
+        return []
+    if not manifest.is_file():
+        raise FileNotFoundError(f"No existe el manifiesto SFX: {manifest}")
+    entries = []
+    with manifest.open(newline="", encoding="utf-8-sig") as f:
+        reader = csv.DictReader(f)
+        required = {"file", "start_seconds", "volume"}
+        if not reader.fieldnames or not required.issubset(set(reader.fieldnames)):
+            raise ValueError("sfx.csv debe incluir columnas file,start_seconds,volume")
+        for row in reader:
+            if not row.get("file", "").strip():
+                continue
+            path = (manifest.parent / row["file"]).resolve()
+            start = float(row["start_seconds"])
+            volume = float(row["volume"])
+            if start < 0 or not 0 <= volume <= 2:
+                raise ValueError("start_seconds debe ser >=0 y volume entre 0 y 2")
+            if not path.is_file():
+                raise FileNotFoundError(f"No existe el SFX: {path}")
+            entries.append({"path": path, "start_seconds": start, "volume": volume})
+    return entries
+
+
 def build(clips_dir: Path, narration: Path, output: Path, subtitles: Path | None = None,
-          width: int = 1920, height: int = 1080, fps: int = 30) -> dict:
+          music: Path | None = None, music_volume: float = 0.10,
+          sfx_manifest: Path | None = None, width: int = 1920, height: int = 1080,
+          fps: int = 30) -> dict:
     if not clips_dir.is_dir():
         raise FileNotFoundError(f"No existe la carpeta de clips: {clips_dir}")
     if not narration.is_file():
         raise FileNotFoundError(f"No existe la narración: {narration}")
+    if music is not None and not music.is_file():
+        raise FileNotFoundError(f"No existe la música: {music}")
+    if not 0 <= music_volume <= 0.5:
+        raise ValueError("music_volume debe estar entre 0 y 0.5")
     clips = sorted((p for p in clips_dir.iterdir()
                     if p.is_file() and p.suffix.lower() in VIDEO_EXTS), key=natural_key)
     if not clips:
         raise ValueError(f"No hay clips de vídeo en {clips_dir}")
     if subtitles is not None and not subtitles.is_file():
         raise FileNotFoundError(f"No existe el SRT: {subtitles}")
+    sfx = read_sfx_manifest(sfx_manifest)
 
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="flow_montage_") as tmp:
@@ -81,17 +112,47 @@ def build(clips_dir: Path, narration: Path, output: Path, subtitles: Path | None
                 "la secuencia ni se congelará una imagen para rellenar."
             )
 
-        command = ["ffmpeg", "-y", "-i", str(silent_video), "-i", str(narration),
-                   "-map", "0:v:0", "-map", "1:a:0", "-t", f"{audio_duration:.3f}"]
+        command = ["ffmpeg", "-y", "-i", str(silent_video), "-i", str(narration)]
+        input_index = 2
+        music_index = None
+        if music is not None:
+            music_index = input_index
+            command += ["-stream_loop", "-1", "-i", str(music)]
+            input_index += 1
+        sfx_indexes = []
+        for entry in sfx:
+            sfx_indexes.append(input_index)
+            command += ["-i", str(entry["path"])]
+            input_index += 1
+
+        filters = [f"[1:a]aresample=48000,apad,atrim=duration={audio_duration:.3f},volume=1.0[voice]"]
+        mix_inputs = ["[voice]"]
+        if music_index is not None:
+            filters.append(
+                f"[{music_index}:a]aresample=48000,volume={music_volume},"
+                f"atrim=duration={audio_duration:.3f}[bg]"
+            )
+            mix_inputs.append("[bg]")
+        for i, (entry, idx) in enumerate(zip(sfx, sfx_indexes)):
+            delay = round(entry["start_seconds"] * 1000)
+            filters.append(
+                f"[{idx}:a]aresample=48000,volume={entry['volume']},"
+                f"adelay={delay}|{delay},apad,atrim=duration={audio_duration:.3f}[sfx{i}]"
+            )
+            mix_inputs.append(f"[sfx{i}]")
+        filters.append(
+            "".join(mix_inputs) + f"amix=inputs={len(mix_inputs)}:duration=first:"
+            "dropout_transition=2,loudnorm=I=-16:TP=-1.5:LRA=11[mixed]"
+        )
+
+        command += ["-filter_complex", ";".join(filters), "-map", "0:v:0", "-map", "[mixed]",
+                   "-t", f"{audio_duration:.3f}"]
         if subtitles is not None:
-            # SRT is burned only when explicitly supplied. Use a simple relative path
-            # in CI and escape characters used by FFmpeg's filter parser.
             srt_path = str(subtitles.resolve()).replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
             command += ["-vf", f"subtitles='{srt_path}'"]
         command += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
                     "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
-                    "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-movflags", "+faststart",
-                    str(output)]
+                    "-movflags", "+faststart", str(output)]
         run(command)
 
     final_duration = probe_duration(output)
@@ -104,10 +165,13 @@ def build(clips_dir: Path, narration: Path, output: Path, subtitles: Path | None
         "joined_clip_duration_seconds": round(video_duration, 3),
         "final_duration_seconds": round(final_duration, 3),
         "subtitles_burned": subtitles is not None,
+        "music_used": str(music) if music else None,
+        "music_volume": music_volume if music else None,
+        "sfx_count": len(sfx),
         "output": str(output),
     }
-    report_path = output.with_suffix(".qa.json")
-    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    output.with_suffix(".qa.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return report
 
@@ -118,12 +182,15 @@ def main() -> None:
     parser.add_argument("--narration", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--subtitles", type=Path)
+    parser.add_argument("--music", type=Path)
+    parser.add_argument("--music-volume", type=float, default=0.10)
+    parser.add_argument("--sfx-manifest", type=Path)
     parser.add_argument("--width", type=int, default=1920)
     parser.add_argument("--height", type=int, default=1080)
     parser.add_argument("--fps", type=int, default=30)
     args = parser.parse_args()
-    build(args.clips_dir, args.narration, args.output, args.subtitles,
-          args.width, args.height, args.fps)
+    build(args.clips_dir, args.narration, args.output, args.subtitles, args.music,
+          args.music_volume, args.sfx_manifest, args.width, args.height, args.fps)
 
 
 if __name__ == "__main__":
