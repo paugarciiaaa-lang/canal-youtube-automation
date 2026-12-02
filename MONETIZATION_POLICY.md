@@ -60,3 +60,13 @@ Esta lista reduce riesgos, pero no garantiza que YouTube acepte un vídeo o el c
 - El workflow usa Edge TTS con la voz española es-ES-AlvaroNeural. Su autorización comercial no está confirmada; que sea gratuito o funcione técnicamente no demuestra que pueda usarse en vídeos monetizados.
 - El guion puede solicitar fuentes y referencias, pero el pipeline todavía no dispone de una fase independiente que compruebe cada referencia contra la fuente original.
 - Por tanto, el sistema puede automatizar generación y programación, pero no debe etiquetar sus vídeos como monetización verificada hasta resolver los puntos anteriores.
+
+
+## 8. Documentales financieros: monopolios invisibles e industrias en la sombra
+- Tratar el Pilar 1 como categoría editorial con objetivo aproximado del 35% del calendario; no confundirlo con una cuota de mercado.
+- Priorizar informes anuales, presentaciones a inversores, registros mercantiles, SEC/EDGAR, autoridades de competencia, resoluciones, patentes y estudios sectoriales identificables.
+- Distinguir empresa matriz, marca, fabricante contratado, proveedor y fábrica física. Que varias marcas pertenezcan al mismo grupo no demuestra que salgan de una misma fábrica.
+- Una cuota como «80% del mercado» debe indicar mercado/segmento, país o región, periodo, fuente y metodología. No mezclar cuota de una categoría con el mercado global.
+- Un coste de fabricación como «15 dólares» exige fuente directa o estimación sectorial identificada y explicación de qué incluye. No inferir el coste de fábrica a partir del precio minorista.
+- Si una cifra de gancho no se puede verificar, cambiar el título y el guion antes de publicar. No usar el renderer para presentar cifras no corroboradas.
+- El estilo visual 2D Stickman es una ilustración explicativa, no evidencia ni representación literal de una empresa o fábrica.
