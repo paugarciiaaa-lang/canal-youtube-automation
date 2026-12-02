@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Selecciona temas de Caspitas con contexto de actualidad y una cola persistente.
+"""Selecciona temas de un canal documental financiero con contexto de actualidad y una cola persistente.
 
 La actualidad se obtiene de GDELT (fuente de descubrimiento, nunca prueba). Un LLM
 propone temas y explica la conexión temporal. Si falla la búsqueda o el modelo,
@@ -26,8 +26,8 @@ def http_json(url, headers=None, data=None):
         return json.loads(r.read().decode("utf-8"))
 
 def gdelt_items():
-    queries = ['mystery disappearance investigation discovered remains identified',
-               'archaeology discovery unexplained historical mystery expedition']
+    queries = ['corporate monopoly antitrust market concentration brands parent company acquisition',
+               'supply chain manufacturing costs consumer brands industry investigation']
     found, seen = [], set()
     for q in queries:
         params = urllib.parse.urlencode({"query": q, "mode":"ArtList", "format":"json",
@@ -104,7 +104,18 @@ def main():
                 item["timeliness_type"]="evergreen"
                 item["timeliness_reason"]="Actualidad no corroborada por el feed de descubrimiento; se trata como evergreen."
     if len(fresh)<15:
-        prompt=f"""Eres editor documental de Caspitas, canal español sobre misterios reales, desapariciones,
+        prompt=f"""Eres editor de un canal documental financiero en español de España.
+Pilar prioritario: «Monopolios invisibles e industrias en la sombra» (objetivo aproximado 35% del canal).
+Propón 20 ideas NUEVAS sobre empresas, economía real, propiedad corporativa, marcas bajo un mismo grupo, concentración de mercados, cadenas de suministro, patentes, intermediarios, costes/márgenes y poder del consumidor.
+El 35% es una proporción editorial del calendario, no una cuota de mercado.
+Fecha local: {TODAY}. Usa actualidad solo si los titulares permiten una conexión real; GDELT es descubrimiento, nunca prueba. Si no hay novedad, evergreen.
+Evita consejos de inversión, rumores, acusaciones de ilegalidad sin evidencia y títulos con cifras sin fuente.
+Incluye research_leads con consultas a fuentes primarias (informes anuales, SEC, registros corporativos, autoridades de competencia y estudios sectoriales). Usa pillar_id=pillar_1_hidden_monopolies cuando corresponda.
+Ideas ya existentes/usadas: {json.dumps([x.get("video_subject") for x in topics],ensure_ascii=False)}
+Temas pendientes: {json.dumps([x.get("title") for x in fresh],ensure_ascii=False)}
+Titulares recientes (pistas, no hechos): {json.dumps(news[:35],ensure_ascii=False)}
+Devuelve SOLO JSON válido: {{"items":[{{"id":"slug_unico","video_subject":"Título documental claro","pillar_id":"pillar_1_hidden_monopolies|other_finance","timeliness_type":"recent_update|anniversary|evergreen","timeliness_reason":"motivo; vacío si evergreen","research_leads":["consulta concreta 1","consulta concreta 2"],"source_urls":["URL exacta si procede"],"checked_on":"{TODAY}","status":"queued"}}]}}.
+No reutilices casos de la lista. Para actualidad, fecha y URL deben proceder de titulares suministrados. Verifica cifras y acusaciones antes de usarlas en el título."""Eres editor documental de Caspitas, canal español sobre misterios reales, desapariciones,
 enigmas históricos, arqueología, expediciones y sucesos documentados.
 Fecha de publicación local: {TODAY} (Europe/Madrid).
 Crea 20 ideas NUEVAS y no repetidas. Prioriza una noticia reciente o efeméride SOLO si los titulares
@@ -151,7 +162,7 @@ No reutilices casos de la lista. Para actualidad, fecha y URL deben proceder de 
     existing_ids={x["id"] for x in topics}
     for item in fresh:
         if item["id"] not in existing_ids:
-            topics.append({"id":item["id"],"video_subject":item["video_subject"]})
+            topics.append({"id":item["id"],"video_subject":item["video_subject"],"pillar_id":item.get("pillar_id","other_finance")})
             existing_ids.add(item["id"])
     TOPICS.write_text(json.dumps(topics,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     QUEUE.write_text(json.dumps(queue,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
