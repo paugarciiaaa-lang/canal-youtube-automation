@@ -1,0 +1,41 @@
+{
+  "channel_name": "Por definir",
+  "format": "documentales financieros de 14-17 minutos",
+  "language": "es-ES",
+  "editorial_focus": "Empresas, economía real, concentración de mercado y poder corporativo",
+  "pillars": [
+    {
+      "id": "pillar_1_hidden_monopolies",
+      "name": "Monopolios invisibles e industrias en la sombra",
+      "target_share_percent": 35,
+      "description": "Cómo grupos empresariales, marcas, proveedores, patentes e intermediarios concentran poder y afectan a los precios y opciones del consumidor."
+    }
+  ],
+  "visual_style": {
+    "name": "Finance Stickman 2D",
+    "character": "Stickman blanco de cabeza redonda, líneas simples y diseño consistente",
+    "palette": ["carbón", "blanco", "dorado", "rojo"],
+    "visual_metaphors": ["fábricas", "gafas", "marcas y matriz", "cadena de suministro", "precio frente a coste", "poder de mercado"],
+    "avoid": ["fotorealismo", "3D", "logos no autorizados", "cifras no verificadas", "imágenes que se hagan pasar por evidencia"]
+  },
+  "pilot": {
+    "draft_title": "Cómo UNA sola empresa controla el 80% de las gafas del mundo (y pagas $300 por plástico)",
+    "draft_hook": "Ray-Ban, Oakley, Prada y Chanel parecen rivales compitiendo por tu dinero... pero todas salen de la misma fábrica y cuestan 15 dólares fabricarlas.",
+    "status": "pendiente de verificación documental",
+    "must_verify": [
+      "Qué segmento del mercado de gafas representa el 80%, en qué geografía y periodo",
+      "Qué marcas pertenecen al mismo grupo y cuáles no",
+      "Si comparten fabricante o fábrica física; no confundir propiedad corporativa con fabricación",
+      "Si existe una fuente fiable para el coste de fabricación de 15 dólares y qué incluye",
+      "Si el precio minorista de 300 dólares se aplica a un modelo concreto"
+    ],
+    "editorial_rule": "Si una cifra o afirmación no se verifica con fuentes sólidas, eliminarla o corregirla antes de publicar."
+  },
+  "source_priority": [
+    "informes anuales y presentaciones a inversores",
+    "registros corporativos y documentos de SEC/EDGAR",
+    "autoridades de competencia y resoluciones oficiales",
+    "documentos judiciales y patentes",
+    "estudios sectoriales con metodología identificable"
+  ]
+}
