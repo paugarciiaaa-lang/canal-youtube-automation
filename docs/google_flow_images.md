@@ -127,3 +127,7 @@ Manual en Google Flow:
 - generar, revisar y descargar las imágenes.
 
 No se automatiza el navegador de Flow ni se llama a una API de Flow desde GitHub Actions. No se debe declarar que GitHub genera imágenes dentro de Flow sin una integración oficial y comprobada.
+
+## Paquete de prompts automatizado
+
+El workflow de GitHub convierte automáticamente el storyboard generado desde los subtítulos en un paquete descargable de prompts: `PROMPTS_FLOW.md`, `scene_manifest.csv` y un TXT por escena. Consulta [docs/flow_image_prompt_automation.md](flow_image_prompt_automation.md). El artefacto se guarda 14 días. Esto automatiza planificación y preparación, no la generación dentro de Flow.
