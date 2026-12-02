@@ -1,21 +1,6 @@
 {
   "items": [
     {
-      "id": "eyewear_hidden_monopoly",
-      "title": "Cómo UNA sola empresa controla el 80% de las gafas del mundo (y pagas $300 por plástico)",
-      "video_subject": "Cómo UNA sola empresa controla el 80% de las gafas del mundo (y pagas $300 por plástico)",
-      "pillar_id": "pillar_1_hidden_monopolies",
-      "timeliness_type": "evergreen",
-      "timeliness_reason": "Tema evergreen de investigación financiera; verificar fuentes y datos antes del guion.",
-      "research_leads": [
-        "Cómo UNA sola empresa controla el 80% de las gafas del mundo (y pagas $300 por plástico) informe anual registro corporativo fuente primaria",
-        "Cómo UNA sola empresa controla el 80% de las gafas del mundo (y pagas $300 por plástico) autoridad de competencia estudio sectorial metodología"
-      ],
-      "source_urls": [],
-      "checked_on": "",
-      "status": "queued"
-    },
-    {
       "id": "eyewear_brand_ownership",
       "title": "Ray-Ban, Oakley y otras marcas: quién es dueño de quién en la industria de las gafas",
       "video_subject": "Ray-Ban, Oakley y otras marcas: quién es dueño de quién en la industria de las gafas",
