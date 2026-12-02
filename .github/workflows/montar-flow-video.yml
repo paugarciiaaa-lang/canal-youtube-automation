@@ -47,6 +47,16 @@ jobs:
           test -f "$voice" || { echo "::error::Falta $voice"; exit 1; }
           echo "clips_dir=$clips" >> "$GITHUB_OUTPUT"
           echo "voice=$voice" >> "$GITHUB_OUTPUT"
+          if [ -f "$base/music.mp3" ]; then
+            echo "music=$base/music.mp3" >> "$GITHUB_OUTPUT"
+          else
+            echo "music=" >> "$GITHUB_OUTPUT"
+          fi
+          if [ -f "$base/sfx.csv" ]; then
+            echo "sfx=$base/sfx.csv" >> "$GITHUB_OUTPUT"
+          else
+            echo "sfx=" >> "$GITHUB_OUTPUT"
+          fi
           if [ "$BURN_SUBTITLES" = "true" ] && [ -f "$srt" ]; then
             echo "srt=$srt" >> "$GITHUB_OUTPUT"
           else
@@ -65,6 +75,8 @@ jobs:
           CLIPS_DIR: ${{ steps.paths.outputs.clips_dir }}
           VOICE: ${{ steps.paths.outputs.voice }}
           SRT: ${{ steps.paths.outputs.srt }}
+          MUSIC: ${{ steps.paths.outputs.music }}
+          SFX: ${{ steps.paths.outputs.sfx }}
           EPISODE_ID: ${{ github.event.inputs.episode_id }}
         run: |
           set -euo pipefail
@@ -72,6 +84,12 @@ jobs:
           args=(--clips-dir "$CLIPS_DIR" --narration "$VOICE" --output "output/$EPISODE_ID-flow-final.mp4")
           if [ -n "$SRT" ]; then
             args+=(--subtitles "$SRT")
+          fi
+          if [ -n "$MUSIC" ]; then
+            args+=(--music "$MUSIC" --music-volume 0.10)
+          fi
+          if [ -n "$SFX" ]; then
+            args+=(--sfx-manifest "$SFX")
           fi
           python3 scripts/flow_clip_montage.py "${args[@]}"
 
