@@ -12,7 +12,7 @@ Proyecto reorientado a documentales financieros en español sobre empresas, mono
 
 ## Fábrica continua de temas actuales
 - Estrategia de generación continua, actualización diaria, efemérides, verificación de novedades y antirrepetición: `docs/topic_factory_currentness.md`.
-- Los 31 temas iniciales son solo una semilla; la futura fábrica deberá generar nuevos candidatos y elegirlos según su relevancia comprobada para la fecha de publicación en `Europe/Madrid`.
+- Los 20 temas financieros iniciales son una semilla: 7 pertenecen al Pilar 1 y 13 a otros temas financieros. La fábrica genera nuevos candidatos y selecciona según una cuota móvil aproximada de 35% para el Pilar 1.
 - Antes de programar cada episodio, volverá a comprobar el estado del caso y las fuentes. Si no hay actualidad fiable, elegirá un tema evergreen sin inventar una conexión con el día.
 
 ## Generación actual
@@ -34,7 +34,7 @@ El workflow `.github/workflows/generar-video.yml`:
 - Aumenta el tiempo límite de concatenación de FFmpeg y permite procesar dos clips simultáneamente para reducir el cuello de botella del montaje.
 - Comprueba que el MP4 exista y dure al menos 10 minutos; el objetivo editorial actual es de 14-17 minutos.
 - Guarda el vídeo y los datos básicos como artefacto de GitHub Actions durante 14 días.
-- Incluye un catálogo inicial de 31 temas y mantiene un historial para evitar repetirlos hasta agotar la lista.
+- Incluye 20 temas iniciales de finanzas (7 del Pilar 1 y 13 de otras áreas) y mantiene un historial para evitar repeticiones; la fábrica amplía el catálogo.
 
 Los secretos requeridos se configuran en GitHub Actions como `GEMINI_API_KEY` y `PIXABAY_API_KEY`. No deben guardarse en el repositorio ni compartirse en conversaciones.
 
@@ -69,7 +69,7 @@ El workflow de GitHub Actions ejecuta las pruebas de la cola cuando cambia ese c
 
 ## Protección de monetización y calidad editorial
 
-La política completa está en [MONETIZATION_POLICY.md](MONETIZATION_POLICY.md). El prompt de generación exige investigación contrastable, separación de hechos e hipótesis, referencias, análisis original, recursos visuales específicos y tratamiento documental respetuoso de tragedias. La música permanece desactivada.
+La política completa está en [MONETIZATION_POLICY.md](MONETIZATION_POLICY.md). El prompt exige investigación contrastable, fuentes corporativas y regulatorias, separación entre hechos y estimaciones, análisis original y revisión de derechos. La música permanece desactivada.
 
 **Riesgos pendientes:** el pipeline no verifica de forma independiente cada fuente; no crea todavía un inventario completo de licencias por clip; y la autorización comercial de Edge TTS no está confirmada. Por tanto, no puede certificar que un vídeo sea monetizable. Cada ejecución debe mostrar estos puntos como revisión pendiente.
 
