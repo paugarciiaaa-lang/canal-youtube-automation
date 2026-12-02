@@ -115,7 +115,7 @@ Ideas ya existentes/usadas: {json.dumps([x.get("video_subject") for x in topics]
 Temas pendientes: {json.dumps([x.get("title") for x in fresh],ensure_ascii=False)}
 Titulares recientes (pistas, no hechos): {json.dumps(news[:35],ensure_ascii=False)}
 Devuelve SOLO JSON válido: {{"items":[{{"id":"slug_unico","video_subject":"Título documental claro","pillar_id":"pillar_1_hidden_monopolies|other_finance","timeliness_type":"recent_update|anniversary|evergreen","timeliness_reason":"motivo; vacío si evergreen","research_leads":["consulta concreta 1","consulta concreta 2"],"source_urls":["URL exacta si procede"],"checked_on":"{TODAY}","status":"queued"}}]}}.
-No reutilices casos de la lista. Para actualidad, fecha y URL deben proceder de titulares suministrados. Verifica cifras y acusaciones antes de usarlas en el título.
+No reutilices casos de la lista. Para actualidad, fecha y URL deben proceder de titulares suministrados. Verifica cifras y acusaciones antes de usarlas en el título."""
         try:
             obj=clean_json(ask_model(prompt))
             proposals=obj.get("items",[])
@@ -139,7 +139,7 @@ No reutilices casos de la lista. Para actualidad, fecha y URL deben proceder de 
         for t in fallback[:5]:
             fresh.append({"id":t["id"],"video_subject":t["video_subject"],
                 "timeliness_type":"evergreen","timeliness_reason":"Respaldo del catálogo existente.",
-                "research_leads":[t["video_subject"]],"source_urls":[],"checked_on":TODAY,"status":"queued"})
+                "research_leads":[t["video_subject"]],"source_urls":[],"checked_on":TODAY,"pillar_id":t.get("pillar_id","other_finance"),"status":"queued"})
     if not fresh:
         raise SystemExit("No quedan temas válidos. La fábrica necesita nuevas ideas verificables.")
     # Actualidad tiene prioridad solo si se ha revisado hoy; el resto rota por cola.
