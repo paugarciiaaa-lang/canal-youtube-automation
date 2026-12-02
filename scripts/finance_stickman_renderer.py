@@ -15,7 +15,6 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
 
 W, H, FPS = 1920, 1080, 30
 BG = (12, 16, 25)
@@ -86,6 +85,7 @@ def probe_duration(video: Path) -> float:
     return duration
 
 def load_font(size: int, bold: bool = False):
+    from PIL import ImageFont
     paths = [
         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
         "/usr/share/fonts/truetype/liberation2/LiberationSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf",
@@ -95,7 +95,7 @@ def load_font(size: int, bold: bool = False):
             return ImageFont.truetype(path, size)
     return ImageFont.load_default()
 
-def draw_stickman(d: ImageDraw.ImageDraw, x=1450, y=620, scale=1.0, pose=0):
+def draw_stickman(d, x=1450, y=620, scale=1.0, pose=0):
     s = scale
     ink = WHITE
     def p(a, b): return (int(x + a*s), int(y + b*s))
@@ -130,6 +130,7 @@ def draw_factory(d, cx, cy):
     d.ellipse((cx+190,cy-330,cx+300,cy-270),outline=MUTED,width=6)
 
 def draw_scene(path: Path, index: int, total: int, kind: str, topic: str):
+    from PIL import Image, ImageDraw
     im=Image.new("RGB",(W,H),BG)
     d=ImageDraw.Draw(im)
     # Subtle grid and the channel's recurring visual language.
