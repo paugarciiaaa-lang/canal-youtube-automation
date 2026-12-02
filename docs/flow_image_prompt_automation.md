@@ -17,7 +17,7 @@ El workflow genera automáticamente un paquete de prompts a partir de output/vis
 3. Abre PROMPTS_FLOW.md y la carpeta prompts.
 4. En Google Flow, selecciona Image estándar, adjunta la referencia del Stickman, elige 16:9 y una salida.
 5. Pega los prompts escena a escena y descarga las imágenes aprobadas.
-6. Renómbralas según scene_manifest.csv y colócalas en assets/flow/current para el render.
+6. Renómbralas exactamente como la columna `filename` de `scene_manifest.csv` (por ejemplo `001_factory.png`) y colócalas en `assets/flow/current`.\n7. Mantén en esa carpeta solo las imágenes del episodio actual.\n8. Antes de renderizar, el workflow ejecuta `scripts/flow_image_validation.py --strict`; si falta una escena, hay archivos extra, duplicados exactos, una imagen dañada, resolución inferior a 1280×720 o formato distinto de 16:9, se detiene.\n9. Descarga el artefacto `flow-image-validation-<run>` para revisar el informe Markdown/JSON.
 
 ## Créditos y límites
 - Preparar prompts no llama a Flow ni consume créditos.
