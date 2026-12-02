@@ -30,6 +30,7 @@ class FlowImageRendererTests(unittest.TestCase):
         self.assertIn("subtitles=", joined)
         self.assertIn("concat=n=2", joined)
         self.assertIn("1920x1080", joined)
+        self.assertIn("d=1:s=1920x1080", joined)
 
 
 if __name__ == "__main__":
