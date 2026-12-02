@@ -10,93 +10,93 @@
     "pillar_id": "pillar_1_hidden_monopolies"
   },
   {
-    "id": "euv_lithography_concentration",
-    "video_subject": "La máquina que casi nadie conoce y que es clave para fabricar chips avanzados",
+    "id": "eyewear_market_concentration",
+    "video_subject": "El poder oculto en la industria mundial de las gafas: marcas, grupos y competencia",
     "pillar_id": "pillar_1_hidden_monopolies"
   },
   {
-    "id": "ticketing_market_power",
-    "video_subject": "Por qué comprar una entrada puede depender de un pequeño número de empresas",
+    "id": "eyewear_lens_suppliers",
+    "video_subject": "Las empresas invisibles que fabrican las lentes que usamos cada día",
     "pillar_id": "pillar_1_hidden_monopolies"
   },
   {
-    "id": "payment_processing_fees",
-    "video_subject": "Quién cobra cada vez que pagas con tarjeta: la cadena invisible de los pagos",
+    "id": "eyewear_cost_vs_retail",
+    "video_subject": "¿Cuánto cuesta fabricar unas gafas y cuánto pagas en la tienda?",
     "pillar_id": "pillar_1_hidden_monopolies"
   },
   {
-    "id": "private_label_manufacturing",
-    "video_subject": "Quién fabrica realmente los productos baratos que venden los supermercados",
+    "id": "eyewear_licensing",
+    "video_subject": "Quién gana cuando una marca de lujo aparece en unas gafas",
     "pillar_id": "pillar_1_hidden_monopolies"
   },
   {
-    "id": "beauty_conglomerates",
-    "video_subject": "Las marcas de belleza que parecen rivales, pero comparten grandes grupos empresariales",
+    "id": "eyewear_supply_chain",
+    "video_subject": "De la fábrica a la óptica: la cadena de negocio detrás de unas gafas",
     "pillar_id": "pillar_1_hidden_monopolies"
   },
   {
-    "id": "bottled_water_ownership",
-    "video_subject": "Las marcas de agua embotellada y los grupos que hay detrás",
-    "pillar_id": "pillar_1_hidden_monopolies"
+    "id": "bank_business_model",
+    "video_subject": "Cómo gana dinero un banco con tus depósitos y tus préstamos",
+    "pillar_id": "other_finance"
   },
   {
-    "id": "hearing_aid_market",
-    "video_subject": "Por qué el mercado de audífonos está dominado por unos pocos grandes grupos",
-    "pillar_id": "pillar_1_hidden_monopolies"
+    "id": "inflation_purchasing_power",
+    "video_subject": "Por qué tu dinero compra menos aunque la cifra de tu cuenta no cambie",
+    "pillar_id": "other_finance"
   },
   {
-    "id": "perfume_supply_chain",
-    "video_subject": "Cómo se fabrica un perfume y quién controla sus ingredientes y distribución",
-    "pillar_id": "pillar_1_hidden_monopolies"
+    "id": "shadow_banking",
+    "video_subject": "El sistema financiero en la sombra que opera fuera de la banca tradicional",
+    "pillar_id": "other_finance"
   },
   {
-    "id": "cloud_infrastructure_concentration",
-    "video_subject": "La infraestructura invisible que sostiene gran parte de internet",
-    "pillar_id": "pillar_1_hidden_monopolies"
+    "id": "buy_now_pay_later",
+    "video_subject": "Cómo funciona el negocio de compra ahora y paga después",
+    "pillar_id": "other_finance"
   },
   {
-    "id": "shipping_alliances",
-    "video_subject": "Las alianzas navieras que mueven buena parte del comercio mundial",
-    "pillar_id": "pillar_1_hidden_monopolies"
+    "id": "financial_bubbles",
+    "video_subject": "Cómo se forma una burbuja financiera y por qué tanta gente entra tarde",
+    "pillar_id": "other_finance"
   },
   {
-    "id": "detergent_brand_groups",
-    "video_subject": "Las marcas de detergente que compiten en el supermercado y sus propietarios",
-    "pillar_id": "pillar_1_hidden_monopolies"
+    "id": "credit_card_debt",
+    "video_subject": "Por qué una deuda de tarjeta puede crecer tan rápido",
+    "pillar_id": "other_finance"
   },
   {
-    "id": "aircraft_supplier_dependencies",
-    "video_subject": "Las piezas de avión que dependen de proveedores muy especializados",
-    "pillar_id": "pillar_1_hidden_monopolies"
+    "id": "private_equity_businesses",
+    "video_subject": "Qué ocurre cuando un fondo de capital privado compra una empresa",
+    "pillar_id": "other_finance"
   },
   {
-    "id": "sportswear_brand_licensing",
-    "video_subject": "Quién gana dinero cuando compras una camiseta de un equipo",
-    "pillar_id": "pillar_1_hidden_monopolies"
+    "id": "corporate_tax_structures",
+    "video_subject": "Cómo las multinacionales organizan sus filiales y sus impuestos",
+    "pillar_id": "other_finance"
   },
   {
-    "id": "fast_fashion_supply_chain",
-    "video_subject": "La cadena de proveedores que hace posible la moda ultrarrápida",
-    "pillar_id": "pillar_1_hidden_monopolies"
+    "id": "interest_rates_mortgages",
+    "video_subject": "Cómo las decisiones de los bancos centrales llegan hasta tu hipoteca",
+    "pillar_id": "other_finance"
   },
   {
-    "id": "packaging_industry",
-    "video_subject": "La industria del envase: las empresas que están detrás de casi todo lo que compras",
-    "pillar_id": "pillar_1_hidden_monopolies"
+    "id": "currency_devaluation",
+    "video_subject": "Qué pasa con una economía cuando su moneda pierde valor",
+    "pillar_id": "other_finance"
   },
   {
-    "id": "smartphone_camera_sensors",
-    "video_subject": "Quién fabrica los sensores de cámara que usan muchos móviles",
-    "pillar_id": "pillar_1_hidden_monopolies"
+    "id": "insurance_business_model",
+    "video_subject": "Cómo gana dinero una aseguradora y cómo calcula el riesgo",
+    "pillar_id": "other_finance"
   },
   {
-    "id": "pet_food_private_labels",
-    "video_subject": "Quién fabrica la comida para mascotas que venden distintas marcas",
-    "pillar_id": "pillar_1_hidden_monopolies"
+    "id": "credit_rating_agencies",
+    "video_subject": "Quién decide la calificación de la deuda de empresas y países",
+    "pillar_id": "other_finance"
   },
   {
-    "id": "corporate_acquisitions_hidden_brands",
-    "video_subject": "Cómo una empresa puede comprar marcas sin que el consumidor lo note",
-    "pillar_id": "pillar_1_hidden_monopolies"
+    "id": "stock_exchange_ipo",
+    "video_subject": "Qué sucede cuando una empresa sale a bolsa y quién cobra en el proceso",
+    "pillar_id": "other_finance"
   }
 ]
