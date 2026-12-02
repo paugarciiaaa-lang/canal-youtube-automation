@@ -7,7 +7,7 @@ NO_TEXT = ("No text, letters, captions, subtitles, numbers, logos, watermarks, u
 def slug(value):
     return re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")[:48] or "scene"
 def build_prompt(topic, scene):
-    excerpt = re.sub(r"\\s+", " ", str(scene.get("excerpt", ""))).strip()
+    excerpt = re.sub(r"\s+", " ", str(scene.get("excerpt", ""))).strip()
     focus = str(scene.get("focus", "main idea")).strip()
     label = str(scene.get("label", "documentary scene")).strip()
     kind = str(scene.get("type", "concept"))
