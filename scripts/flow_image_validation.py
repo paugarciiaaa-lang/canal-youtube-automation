@@ -86,7 +86,7 @@ def validate_images(manifest_path: Path, image_dir: Path, report_path: Path) -> 
 
     extras = [p for p in images if p not in used]
     for extra in extras:
-        issue("WARNING", "-", f"Unexpected image not referenced by manifest: {extra.name}")
+        issue("ERROR", "-", f"Unexpected image not referenced by manifest: {extra.name}; remove it or move it outside the current episode folder.")
 
     errors = sum(i["level"] == "ERROR" for i in issues)
     warnings = sum(i["level"] == "WARNING" for i in issues)
