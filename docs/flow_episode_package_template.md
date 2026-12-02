@@ -48,3 +48,14 @@ Duplica este archivo por episodio antes de generar clips.
 - Revisión final de derechos:
 - Exportación:
 - Aprobación editorial:
+
+## Budget gate
+- Credits available at start of month/session: 
+- Episode credit ceiling: 100
+- Planned Flow generations: 
+- Planned credits (preflight report): 
+- Remaining monthly credits reserved for other episodes: 
+- Flow UI price checked before generation: yes/no
+- Multiple outputs per request checked: yes/no
+- If budget exhausted, fallback visuals selected: yes/no
+
