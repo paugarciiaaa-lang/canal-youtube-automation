@@ -601,7 +601,13 @@ jobs:
           echo "- Control técnico: $(python3 -c 'import json; print(json.load(open("output/qa_report.json"))["status"])')" >> "$GITHUB_STEP_SUMMARY"
           echo "- Sincronización A/V: $(python3 -c 'import json; print(json.load(open("output/qa_report.json"))["audio_video_drift_seconds"])') segundos de diferencia" >> "$GITHUB_STEP_SUMMARY"
           echo "- Subtítulos: $(python3 -c 'import json; print(json.load(open("output/qa_report.json"))["subtitle_cues"])') cues revisados; comprobar también la escucha final" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Visuales: montaje documental original con material real de Pixabay; sin escenas ilustradas 2D añadidas" >> "$GITHUB_STEP_SUMMARY"
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event.inputs.visual_mode }}" = "stickman_2d" ]; then
+            echo "- Visuales: renderer financiero Stickman 2D; narración y subtítulos conservados." >> "$GITHUB_STEP_SUMMARY"
+          elif [ "${{ github.event.inputs.visual_mode }}" = "flow_images" ]; then
+            echo "- Visuales: imágenes Google Flow manuales; narración y subtítulos conservados." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "- Visuales: montaje stock/documental original." >> "$GITHUB_STEP_SUMMARY"
+          fi
           echo "- Voz: es-ES-AlvaroNeural (Edge TTS)" >> "$GITHUB_STEP_SUMMARY"
           echo "- Subtítulos: karaoke por frases; cada palabra se resalta en amarillo al pronunciarse, con frase completa legible" >> "$GITHUB_STEP_SUMMARY"
           echo "- Música: desactivada temporalmente; no se usará música aleatoria sin licencia verificada" >> "$GITHUB_STEP_SUMMARY"
