@@ -134,7 +134,14 @@ Devuelve SOLO JSON válido: {{"items":[{{"id":"slug_unico","video_subject":"Tít
 No reutilices casos de la lista. Para actualidad, fecha y URL deben proceder de los titulares suministrados."""
         try:
             obj=clean_json(ask_model(prompt))
-            for x in obj.get("items",[]):
+            proposals=obj.get("items",[])
+            p_count=sum(1 for x in proposals if x.get("pillar_id")=="pillar_1_hidden_monopolies")
+            other_count=sum(1 for x in proposals if x.get("pillar_id")=="other_finance")
+            if len(proposals)!=20 or p_count!=7 or other_count!=13:
+                print(f"El modelo no respetó la mezcla 7/13 del calendario ({p_count}/{other_count}); se descarta el lote.",file=sys.stderr)
+                proposals=[]
+            for x in proposals:
+                if x.get("pillar_id") not in {"pillar_1_hidden_monopolies","other_finance"}: continue
                 if not all(x.get(k) for k in ("id","video_subject")): continue
                 if x["id"] in known or x["id"] in used: continue
                 if any(similar(x["video_subject"], y["video_subject"]) for y in topics+fresh): continue
