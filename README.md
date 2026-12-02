@@ -94,3 +94,8 @@ El workflow manual permite elegir `stickman_2d` (predeterminado), `stock` o `flo
 La guía de producción de clips animados con el personaje recurrente aprobado está en [docs/flow_video_workflow.md](docs/flow_video_workflow.md). Incluye investigación previa, guion por capítulos, storyboard, continuidad con fotogramas de referencia, montaje, gráficos verificados y control de calidad. Usa [prompts/flow_scene_prompt_template.md](prompts/flow_scene_prompt_template.md) para cada clip y [docs/flow_episode_package_template.md](docs/flow_episode_package_template.md) para preparar el paquete del episodio.
 
 **Importante:** Flow se opera manualmente; este repositorio no automatiza su navegador ni genera clips dentro de Google Flow. La guía separa una prueba visual corta de la generación de documentales largos para evitar ejecutar todo el pipeline al probar el estilo.
+
+
+### Montaje de clips animados de Google Flow
+
+Tras descargar los clips y la narración, sigue [docs/flow_clip_montage.md](docs/flow_clip_montage.md) y ejecuta la acción **Montar documental con clips de Google Flow**. El script [scripts/flow_clip_montage.py](scripts/flow_clip_montage.py) normaliza y concatena clips, añade voz y subtítulos opcionales y entrega un MP4 con informe QA. La generación en Flow sigue siendo manual; este job solo monta los archivos que subas.
