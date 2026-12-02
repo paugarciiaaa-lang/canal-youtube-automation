@@ -437,6 +437,11 @@ jobs:
             --output output/visual_storyboard.json \
             --interval 36 \
             --scene-seconds 5
+          python3 scripts/flow_image_prompt_pack.py \
+            --storyboard output/visual_storyboard.json \
+            --output-dir output/flow_prompt_pack \
+            --max-scenes 40
+          echo "Flow image prompt pack created: $(python3 -c 'import json; print(json.load(open("output/flow_prompt_pack/manifest.json"))["scene_count"])') scenes."
           python3 scripts/research_visual_assets.py \
             --storyboard output/visual_storyboard.json \
             --output-dir output/visual_assets
@@ -624,6 +629,15 @@ jobs:
           else
             echo "- YouTube: NO publicado ni programado; requiere aprobación explícita del usuario y controles de derechos confirmados." >> "$GITHUB_STEP_SUMMARY"
           fi
+
+      - name: Subir paquete de prompts para imágenes Google Flow
+        if: steps.local_time.outputs.run_now == 'true' && success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: flow-image-prompts-${{ github.run_number }}
+          path: output/flow_prompt_pack/
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Subir vídeo y datos como artefacto descargable
         if: steps.local_time.outputs.run_now == 'true' && success()
