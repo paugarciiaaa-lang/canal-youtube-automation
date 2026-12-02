@@ -29,6 +29,27 @@ class FlowClipMontageTests(unittest.TestCase):
             with self.assertRaises(FileNotFoundError):
                 MODULE.build(clips, root / "missing.mp3", root / "out.mp4")
 
+    def test_sfx_manifest_resolves_relative_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "cash.mp3").write_bytes(b"placeholder")
+            manifest = root / "sfx.csv"
+            manifest.write_text("file,start_seconds,volume\\ncash.mp3,12.5,0.3\\n", encoding="utf-8")
+            entries = MODULE.read_sfx_manifest(manifest)
+            self.assertEqual(len(entries), 1)
+            self.assertEqual(entries[0]["start_seconds"], 12.5)
+            self.assertEqual(entries[0]["volume"], 0.3)
+            self.assertEqual(entries[0]["path"], (root / "cash.mp3").resolve())
+
+    def test_sfx_manifest_rejects_out_of_range_volume(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "cash.mp3").write_bytes(b"placeholder")
+            manifest = root / "sfx.csv"
+            manifest.write_text("file,start_seconds,volume\\ncash.mp3,0,3\\n", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                MODULE.read_sfx_manifest(manifest)
+
     def test_build_rejects_empty_clips_directory(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
