@@ -103,3 +103,7 @@ Antes de generar clips, consulta [docs/flow_credit_budget.md](docs/flow_credit_b
 ### Montaje de clips animados de Google Flow
 
 Tras descargar los clips y la narración, sigue [docs/flow_clip_montage.md](docs/flow_clip_montage.md) y ejecuta la acción **Montar documental con clips de Google Flow**. El script [scripts/flow_clip_montage.py](scripts/flow_clip_montage.py) normaliza y concatena clips, añade voz y subtítulos opcionales y entrega un MP4 con informe QA. La generación en Flow sigue siendo manual; este job solo monta los archivos que subas.
+
+### Paquete automático de prompts para imágenes Flow
+
+Cada generación de documental crea un storyboard visual y lo convierte automáticamente en un paquete de prompts para Google Flow. Descarga el artefacto `flow-image-prompts-<run>` desde GitHub Actions. Incluye `PROMPTS_FLOW.md`, un CSV de escenas y un prompt TXT por escena. La generación de imágenes sigue siendo manual en Flow.
