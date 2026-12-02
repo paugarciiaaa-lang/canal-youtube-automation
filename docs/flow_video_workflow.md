@@ -1,3 +1,7 @@
+## Presupuesto de créditos (obligatorio)
+
+Antes de generar clips, sigue [docs/flow_credit_budget.md](flow_credit_budget.md) y ejecuta el preflight [scripts/flow_credit_budget.py](../scripts/flow_credit_budget.py). Presupuesto por defecto: 100 créditos por episodio, con un máximo planificado de 8 clips aprobados + 2 reemplazos en Veo 3.1 Lite (8 s, 720p, 10 créditos por generación para usuarios no-Ultra). Flow se reserva para los planos más importantes; las demás escenas se animan con imágenes, gráficos, mapas, documentos y movimiento de cámara. No regenerar más allá de la reserva. El preflight estima, no controla la interfaz de Flow; comprueba el coste visible antes de pulsar Generate.
+
 # Workflow de vídeo con Google Flow — Stickman financiero
 
 ## Objetivo
