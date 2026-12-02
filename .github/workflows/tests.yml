@@ -2,7 +2,7 @@ name: Tests de Caspitas
 
 on:
   push:
-    branches: [main]
+    branches: [main, finance-shadow-industries-stickman]
     paths:
       - "scripts/**"
       - "tests/**"
