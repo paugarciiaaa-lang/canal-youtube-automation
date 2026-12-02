@@ -11,6 +11,14 @@ on:
         required: false
         type: string
         default: ''
+      visual_mode:
+        description: 'Fuente visual del documental'
+        required: true
+        type: choice
+        options:
+          - stock
+          - flow_images
+        default: stock
 concurrency:
   group: caspitas-generacion
   cancel-in-progress: false
@@ -454,6 +462,24 @@ jobs:
             --crf 19
           mv output/karaoke-render.mp4 "$source_video"
           echo "Se han aplicado frases sincronizadas con resaltado progresivo de cada palabra."
+
+      - name: Sustituir visuales por imágenes Google Flow (opcional)
+        if: steps.local_time.outputs.run_now == 'true' && success() && github.event.inputs.visual_mode == 'flow_images'
+        run: |
+          set -euo pipefail
+          image_dir="assets/flow/current"
+          if [ ! -d "$image_dir" ]; then
+            echo "::error::No existe $image_dir. Añade imágenes descargadas desde Google Flow."
+            exit 1
+          fi
+          source_video="${{ steps.prepared_video.outputs.video_path }}"
+          python3 scripts/flow_image_renderer.py \
+            --video "$source_video" \
+            --srt output/subtitles.srt \
+            --image-dir "$image_dir" \
+            --output output/flow-images-render.mp4
+          mv output/flow-images-render.mp4 "$source_video"
+          echo "Visuales reemplazados por imágenes de Google Flow; narración y subtítulos conservados."
 
       - name: Guardar tema en el historial para evitar repeticiones
         if: steps.local_time.outputs.run_now == 'true' && success()
