@@ -101,12 +101,12 @@ Para evitar una presentación estática, alternar:
 
 1. Crear un proyecto por episodio.
 2. Añadir la referencia aprobada del personaje y los ingredientes de escenario/objeto pertinentes.
-3. Seleccionar Video y un modelo que admita las referencias necesarias. Comprobar la matriz actual de modelos y duración antes de generar; las opciones cambian.
+3. Seleccionar Video y un modelo que admita las referencias necesarias. Para continuidad con ingredientes/fotogramas y clips de hasta 15 s con Google AI Pro, la opción recomendada actualmente es Omni Flash 1.2. Veo 3.1 Lite es una alternativa de coste menor, pero la referencia Ingredients to Video está limitada a clips de 8 s. Comprueba los controles y créditos visibles en Flow antes de cada lote: las funciones pueden variar por región y plan.
 4. Para cada clip, describir con precisión sujeto, acción, escenario, cámara, iluminación y estilo. Evitar instrucciones contradictorias.
 5. Generar primero el clip de apertura y revisar cara, ropa, manos, estilo y movimiento.
 6. Si el clip es correcto, guardar un fotograma final limpio y usarlo como referencia/primer fotograma del siguiente clip. Repetir para mantener continuidad.
 7. Si la escena cambia de ubicación, conservar la referencia del personaje y crear un fotograma inicial nuevo del entorno; no forzar continuidad de fondo cuando la narración pide un corte.
-8. Guardar cada clip y prompt con nombre ordenado: `C01_Hook`, `C02_Producto`, `C03_Propiedad`, etc.
+8. Guardar cada clip y prompt con nombre ordenado: `C01_Hook`, `C02_Producto`, `C03_Propiedad`, etc. Flow permite guardar fotogramas de un clip para usarlos como ingredientes o frames de generaciones posteriores; Scenebuilder también permite ordenar, recortar y descargar una secuencia.
 
 **Regla de continuidad:** el fotograma final es una guía, no garantía. Revisar cada clip y regenerar si cambia el personaje, aparecen deformaciones, texto ilegible o movimientos incoherentes.
 
