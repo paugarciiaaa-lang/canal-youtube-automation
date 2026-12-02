@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Caspitas YouTube metadata and a documentary thumbnail from the video."""
+"""Generate finance documentary metadata and a thumbnail from the video."""
 from __future__ import annotations
 import json
 import os
@@ -20,28 +20,28 @@ source = re.sub(r"\s+", " ", source).strip()[:14000]
 
 def fallback():
     return {
-        "title": f"{topic}: el misterio que sigue sin resolverse"[:95],
+        "title": f"{topic}: quién controla realmente esta industria"[:95],
         "description": (
-            f"¿Qué ocurrió realmente en {topic}? En este documental de Caspitas "
+            f"¿Cómo funciona realmente {topic}? En este documental financiero "
             "repasamos el contexto, los hechos conocidos, las pistas y las principales "
             "explicaciones. Distinguimos los datos contrastados de las hipótesis y de "
             "aquello que todavía no se ha podido demostrar.\n\n"
             "¿Qué explicación te parece más convincente? Déjala en los comentarios.\n\n"
-            "#Caspitas #Misterios #Documental"
+            "#Finanzas #Empresas #DocumentalFinanciero"
         ),
-        "tags": ["Caspitas", "misterios", "documental", "casos sin resolver", "investigación"],
-        "thumbnail_text": "¿QUÉ OCURRIÓ?",
+        "tags": ["finanzas", "empresas", "monopolios", "industrias", "documental financiero", "economía", "marcas", "mercado"],
+        "thumbnail_text": "¿QUIÉN CONTROLA?"
     }
 
 data = fallback()
 api_key = os.environ.get("GEMINI_API_KEY", "").strip()
 if api_key and source:
     prompt = f"""
-Eres el editor SEO de un canal documental de YouTube en español de España llamado Caspitas.
-Usa EXCLUSIVAMENTE los datos del guion. No inventes detalles ni prometas resolver lo que sigue abierto.
+Eres el editor SEO de un canal documental financiero de YouTube en español de España, centrado en empresas, monopolios invisibles e industrias en la sombra.
+Usa EXCLUSIVAMENTE los datos del guion. No inventes cifras, costes de fabricación, cuotas de mercado, relaciones de propiedad ni acusaciones. Solo usa afirmaciones verificadas en el guion y elimina el gancho numérico si no está respaldado.
 Devuelve SOLO un objeto JSON válido con estas claves:
 - title: título atractivo y fiel al contenido, 45-75 caracteres si es posible, sin clickbait engañoso.
-- description: descripción natural de 100-160 palabras, resumen concreto del caso, qué se analiza, llamada a comentar y 3 hashtags al final.
+- description: descripción natural de 100-160 palabras, resumen concreto del caso, qué se analiza, llamada a comentar y 3 hashtags al final. Usa vocabulario financiero preciso y no prometas revelaciones que el guion no demuestre
 - tags: lista de 8-12 etiquetas breves y relevantes, sin #.
 - thumbnail_text: gancho de 2-5 palabras, mayúsculas, legible en miniatura.
 Tema: {topic}
@@ -66,10 +66,10 @@ Guion (extracto):
 data["title"] = re.sub(r"\s+", " ", str(data.get("title", topic))).strip()[:100]
 data["description"] = str(data.get("description", fallback()["description"])).strip()
 data["tags"] = [str(x).strip() for x in data.get("tags", fallback()["tags"]) if str(x).strip()][:15]
-data["thumbnail_text"] = re.sub(r"\s+", " ", str(data.get("thumbnail_text", "¿QUÉ OCURRIÓ?"))).upper()[:45]
+data["thumbnail_text"] = re.sub(r"\s+", " ", str(data.get("thumbnail_text", "¿QUIÉN CONTROLA?"))).upper()[:45]
 Path("output/metadata.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-# Documentary thumbnail: use an actual frame from the generated episode, never a stick figure or whiteboard drawing.
+# Finance thumbnail: use a frame from the generated episode and the finance channel label; avoid sensational unverified numbers.
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 W, H = 1280, 720
 background = Path("output/thumbnail_background.jpg")
@@ -93,6 +93,6 @@ while d.textbbox((0, 0), headline, font=f, stroke_width=3)[2] > 1120 and f.size 
 # Keep the hook compact and visually dominant; no decorative characters or illustrations.
 d.rounded_rectangle((48, 475, 1232, 672), radius=18, fill=(5, 10, 18), outline=(240, 190, 65), width=4)
 d.text((82, 505), headline, font=f, fill=(255, 255, 255), stroke_width=3, stroke_fill=(0, 0, 0))
-d.text((84, 625), "CASPITAS  •  DOCUMENTAL", font=font(25), fill=(240, 205, 105))
+d.text((84, 625), "INDUSTRIAS EN LA SOMBRA  •  FINANZAS", font=font(25), fill=(240, 205, 105))
 im.save("output/thumbnail.png", quality=94)
-print("Título, descripción, etiquetas y miniatura documental generados desde un fotograma real.")
+print("Título, descripción, etiquetas y miniatura financiera generados; verificar cifras y propiedad antes de publicar.")

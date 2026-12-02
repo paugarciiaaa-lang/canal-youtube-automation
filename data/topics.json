@@ -1,126 +1,127 @@
 [
   {
-    "id": "db_cooper",
-    "video_subject": "El misterio de D.B. Cooper: el secuestrador que saltó de un avión con 200.000 dólares y desapareció."
+    "id": "eyewear_hidden_monopoly",
+    "video_subject": "Cómo UNA sola empresa controla el 80% de las gafas del mundo (y pagas $300 por plástico)",
+    "pillar_id": "pillar_1_hidden_monopolies"
   },
   {
-    "id": "flight_19",
-    "video_subject": "Vuelo 19: cinco aviones militares desaparecieron sobre el Triángulo de las Bermudas en 1945."
+    "id": "eyewear_brand_ownership",
+    "video_subject": "Ray-Ban, Oakley y otras marcas: quién es dueño de quién en la industria de las gafas",
+    "pillar_id": "pillar_1_hidden_monopolies"
   },
   {
-    "id": "amelia_earhart",
-    "video_subject": "Amelia Earhart: la desaparición de la aviadora durante su vuelo alrededor del mundo."
+    "id": "eyewear_market_concentration",
+    "video_subject": "El poder oculto en la industria mundial de las gafas: marcas, grupos y competencia",
+    "pillar_id": "pillar_1_hidden_monopolies"
   },
   {
-    "id": "lars_mittank",
-    "video_subject": "Lars Mittank: el turista que salió corriendo de un aeropuerto búlgaro y nunca volvió a aparecer."
+    "id": "eyewear_lens_suppliers",
+    "video_subject": "Las empresas invisibles que fabrican las lentes que usamos cada día",
+    "pillar_id": "pillar_1_hidden_monopolies"
   },
   {
-    "id": "roanoke",
-    "video_subject": "La colonia perdida de Roanoke: qué ocurrió con los colonos que desaparecieron en el siglo XVI."
+    "id": "eyewear_cost_vs_retail",
+    "video_subject": "¿Cuánto cuesta fabricar unas gafas y cuánto pagas en la tienda?",
+    "pillar_id": "pillar_1_hidden_monopolies"
   },
   {
-    "id": "dyatlov_pass",
-    "video_subject": "El paso Dyatlov: qué sabemos realmente de la expedición que murió en los Urales en 1959."
+    "id": "eyewear_licensing",
+    "video_subject": "Quién gana cuando una marca de lujo aparece en unas gafas",
+    "pillar_id": "pillar_1_hidden_monopolies"
   },
   {
-    "id": "somerton_man",
-    "video_subject": "El hombre de Somerton: el extraño cadáver hallado en una playa australiana y las incógnitas que dejó."
+    "id": "eyewear_supply_chain",
+    "video_subject": "De la fábrica a la óptica: la cadena de negocio detrás de unas gafas",
+    "pillar_id": "pillar_1_hidden_monopolies"
   },
   {
-    "id": "isdal_woman",
-    "video_subject": "La mujer de Isdal: las pistas, identidades falsas y preguntas de un caso sin resolver en Noruega."
+    "id": "bank_business_model",
+    "video_subject": "Cómo gana dinero un banco con tus depósitos y tus préstamos",
+    "pillar_id": "other_finance"
   },
   {
-    "id": "mary_celeste",
-    "video_subject": "El Mary Celeste: el barco encontrado a la deriva sin su tripulación en 1872."
+    "id": "inflation_purchasing_power",
+    "video_subject": "Por qué tu dinero compra menos aunque la cifra de tu cuenta no cambie",
+    "pillar_id": "other_finance"
   },
   {
-    "id": "flannan_isles",
-    "video_subject": "El faro de las islas Flannan: la desaparición de los tres fareros en 1900."
+    "id": "shadow_banking",
+    "video_subject": "El sistema financiero en la sombra que opera fuera de la banca tradicional",
+    "pillar_id": "other_finance"
   },
   {
-    "id": "yuba_county_five",
-    "video_subject": "Los cinco de Yuba County: la excursión que terminó en una de las desapariciones más desconcertantes de EE. UU."
+    "id": "buy_now_pay_later",
+    "video_subject": "Cómo funciona el negocio de compra ahora y paga después",
+    "pillar_id": "other_finance"
   },
   {
-    "id": "sodder_children",
-    "video_subject": "Los niños Sodder: el incendio de 1945 y la familia que nunca dejó de buscar respuestas."
+    "id": "financial_bubbles",
+    "video_subject": "Cómo se forma una burbuja financiera y por qué tanta gente entra tarde",
+    "pillar_id": "other_finance"
   },
   {
-    "id": "beaumont_children",
-    "video_subject": "Los niños Beaumont: la desaparición de tres hermanos en una playa australiana en 1966."
+    "id": "credit_card_debt",
+    "video_subject": "Por qué una deuda de tarjeta puede crecer tan rápido",
+    "pillar_id": "other_finance"
   },
   {
-    "id": "hinterkaifeck",
-    "video_subject": "Hinterkaifeck: el asesinato de una familia en una granja aislada de Baviera en 1922."
+    "id": "private_equity_businesses",
+    "video_subject": "Qué ocurre cuando un fondo de capital privado compra una empresa",
+    "pillar_id": "other_finance"
   },
   {
-    "id": "lead_masks",
-    "video_subject": "El caso de las máscaras de plomo: dos hombres hallados muertos en una colina de Brasil."
+    "id": "corporate_tax_structures",
+    "video_subject": "Cómo las multinacionales organizan sus filiales y sus impuestos",
+    "pillar_id": "other_finance"
   },
   {
-    "id": "khamar_daban",
-    "video_subject": "Khamar-Daban: la tragedia de una expedición en Siberia y el testimonio de la única superviviente."
+    "id": "interest_rates_mortgages",
+    "video_subject": "Cómo las decisiones de los bancos centrales llegan hasta tu hipoteca",
+    "pillar_id": "other_finance"
   },
   {
-    "id": "valentich",
-    "video_subject": "Frederick Valentich: el piloto que desapareció durante una comunicación inquietante en 1978."
+    "id": "currency_devaluation",
+    "video_subject": "Qué pasa con una economía cuando su moneda pierde valor",
+    "pillar_id": "other_finance"
   },
   {
-    "id": "oak_island",
-    "video_subject": "La isla del Roble: siglos de excavaciones en busca de un supuesto tesoro enterrado."
+    "id": "insurance_business_model",
+    "video_subject": "Cómo gana dinero una aseguradora y cómo calcula el riesgo",
+    "pillar_id": "other_finance"
   },
   {
-    "id": "voynich",
-    "video_subject": "El manuscrito Voynich: el libro ilustrado que sigue desafiando a lingüistas e historiadores."
+    "id": "credit_rating_agencies",
+    "video_subject": "Quién decide la calificación de la deuda de empresas y países",
+    "pillar_id": "other_finance"
   },
   {
-    "id": "princes_tower",
-    "video_subject": "Los príncipes de la Torre: qué pudo ocurrir con los dos herederos desaparecidos de Inglaterra."
+    "id": "stock_exchange_ipo",
+    "video_subject": "Qué sucede cuando una empresa sale a bolsa y quién cobra en el proceso",
+    "pillar_id": "other_finance"
   },
   {
-    "id": "springfield_three",
-    "video_subject": "Las tres mujeres de Springfield: la desaparición de una madre y dos jóvenes en 1992."
+    "id": "government_bond_market",
+    "video_subject": "Cómo funciona el mercado de deuda pública y quién presta dinero a los gobiernos",
+    "pillar_id": "other_finance"
   },
   {
-    "id": "asha_degree",
-    "video_subject": "Asha Degree: la niña que salió de casa de madrugada y desapareció en Carolina del Norte."
+    "id": "payment_app_business",
+    "video_subject": "Cómo gana dinero una aplicación de pagos cuando parece gratuita",
+    "pillar_id": "other_finance"
   },
   {
-    "id": "maura_murray",
-    "video_subject": "Maura Murray: la estudiante que desapareció tras un accidente de coche en una carretera rural."
+    "id": "commodity_price_chain",
+    "video_subject": "Cómo el precio de las materias primas termina afectando a lo que compras",
+    "pillar_id": "other_finance"
   },
   {
-    "id": "brandon_swanson",
-    "video_subject": "Brandon Swanson: la llamada telefónica que terminó abruptamente durante una búsqueda nocturna."
+    "id": "corporate_bonds",
+    "video_subject": "Por qué las empresas emiten bonos en lugar de pedir solo préstamos bancarios",
+    "pillar_id": "other_finance"
   },
   {
-    "id": "max_headroom",
-    "video_subject": "La intrusión de Max Headroom: quién interrumpió las emisiones de televisión de Chicago en 1987."
-  },
-  {
-    "id": "wow_signal",
-    "video_subject": "La señal Wow!: la misteriosa transmisión de radio detectada desde el espacio en 1977."
-  },
-  {
-    "id": "phaistos_disc",
-    "video_subject": "El disco de Festos: el objeto arqueológico con símbolos que todavía no se han descifrado."
-  },
-  {
-    "id": "lost_dutchman",
-    "video_subject": "La mina del Holandés Perdido: el origen de la leyenda y las expediciones en las Superstition Mountains."
-  },
-  {
-    "id": "keddie_cabin",
-    "video_subject": "Los asesinatos de Keddie: el crimen de una cabaña en California y las preguntas que siguen abiertas."
-  },
-  {
-    "id": "bennington_triangle",
-    "video_subject": "El triángulo de Bennington: desapariciones, testimonios y leyendas de Vermont."
-  },
-  {
-    "id": "franklin_expedition",
-    "video_subject": "La expedición de Franklin: los barcos perdidos y las pistas halladas en el Ártico."
+    "id": "pension_fund_system",
+    "video_subject": "Qué hacen los fondos de pensiones con el dinero que administran",
+    "pillar_id": "other_finance"
   }
 ]

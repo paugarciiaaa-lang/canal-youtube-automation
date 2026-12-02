@@ -2,7 +2,7 @@ name: Tests de Caspitas
 
 on:
   push:
-    branches: [main]
+    branches: [main, finance-shadow-industries-stickman]
     paths:
       - "scripts/**"
       - "tests/**"
@@ -32,6 +32,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+
+      - name: Instalar Pillow para pruebas visuales
+        run: python -m pip install pillow
 
       - name: Comprobar sintaxis de los scripts
         run: python -m py_compile scripts/*.py
