@@ -8,15 +8,36 @@
       "id": "pillar_1_hidden_monopolies",
       "name": "Monopolios invisibles e industrias en la sombra",
       "target_share_percent": 35,
-      "description": "Cómo grupos empresariales, marcas, proveedores, patentes e intermediarios concentran poder y afectan a los precios y opciones del consumidor."
+      "description": "Cómo grupos empresariales, marcas, proveedores, patentes e intermediarios concentran poder y afectan a los precios y opciones del consumidor.",
+      "selection_window_episodes": 20,
+      "primary_topics_per_window": 7,
+      "other_finance_topics_per_window": 13
     }
   ],
   "visual_style": {
     "name": "Finance Stickman 2D",
     "character": "Stickman blanco de cabeza redonda, líneas simples y diseño consistente",
-    "palette": ["carbón", "blanco", "dorado", "rojo"],
-    "visual_metaphors": ["fábricas", "gafas", "marcas y matriz", "cadena de suministro", "precio frente a coste", "poder de mercado"],
-    "avoid": ["fotorealismo", "3D", "logos no autorizados", "cifras no verificadas", "imágenes que se hagan pasar por evidencia"]
+    "palette": [
+      "carbón",
+      "blanco",
+      "dorado",
+      "rojo"
+    ],
+    "visual_metaphors": [
+      "fábricas",
+      "gafas",
+      "marcas y matriz",
+      "cadena de suministro",
+      "precio frente a coste",
+      "poder de mercado"
+    ],
+    "avoid": [
+      "fotorealismo",
+      "3D",
+      "logos no autorizados",
+      "cifras no verificadas",
+      "imágenes que se hagan pasar por evidencia"
+    ]
   },
   "pilot": {
     "draft_title": "Cómo UNA sola empresa controla el 80% de las gafas del mundo (y pagas $300 por plástico)",
