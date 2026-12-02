@@ -1,6 +1,6 @@
-# Caspitas — automatización de vídeos
+# Automatización de documentales financieros — Industrias en la sombra
 
-Proyecto para producir documentales largos y preparar la futura distribución de Shorts del canal Caspitas.
+Proyecto reorientado a documentales financieros en español sobre empresas, monopolios invisibles, concentración de mercado y cadenas de suministro. El nombre definitivo del canal queda por elegir.
 
 ## Calendario editorial previsto
 
@@ -23,14 +23,14 @@ El workflow `.github/workflows/generar-video.yml`:
 - Comprueba la hora local para evitar ejecutar dos veces el mismo día por el cambio horario.
 - Fija MoneyPrinterTurbo en la versión `v1.3.10` para evitar cambios inesperados de `main`.
 - Usa caché de dependencias Python.
-- Genera guiones en español de España con una estructura documental y una guía editorial que separa hechos, hipótesis y especulación.
+- Genera guiones financieros en español de España con investigación corporativa, fuentes primarias y separación entre hechos, estimaciones e hipótesis.
 - Intenta Gemini 3.5 Flash Lite y después Gemini 3.8 Flash; si ambos fallan o generan un vídeo demasiado corto, recurre a OpenRouter.
 - Comprueba el MP4 y su duración tras cada intento antes de darlo por válido, evitando aceptar vídeos incompletos o de menos de 9 minutos.
 - Da hasta 150 minutos a cada intento de proveedor y hasta 180 minutos al trabajo completo, con registro de errores.
-- Usa búsquedas visuales ordenadas por tramos del guion: 18 consultas específicas en lugar de 8 búsquedas generales, con clips de Pixabay seleccionados según la secuencia narrada.
+- Usa búsquedas visuales ordenadas por tramos del guion. El modo predeterminado reemplaza el metraje por escenas vectoriales 2D Stickman financieras (fábricas, gafas, cadenas de propiedad, precio/coste y poder de mercado).
 - Añade un storyboard temporal basado en la transcripción y busca fotografías/documentos de Wikimedia Commons; solo inserta recursos con licencia identificada y evita repetir la misma imagen.
 - Aplica subtítulos karaoke por frases: la frase permanece visible y cada palabra se resalta en amarillo al pronunciarse.
-- No añade personajes dibujados, stickmen ni recreaciones cómic. Puede insertar fotografías y documentos de archivo licenciados, mapas y cronologías verificables sobre el metraje documental.
+- Añade un renderer financiero 2D Stickman de pantalla completa, manteniendo narración y subtítulos. Las imágenes de Google Flow pueden sustituirlo manualmente.
 - Aumenta el tiempo límite de concatenación de FFmpeg y permite procesar dos clips simultáneamente para reducir el cuello de botella del montaje.
 - Comprueba que el MP4 exista y dure al menos 10 minutos; el objetivo editorial actual es de 14-17 minutos.
 - Guarda el vídeo y los datos básicos como artefacto de GitHub Actions durante 14 días.
@@ -40,7 +40,7 @@ Los secretos requeridos se configuran en GitHub Actions como `GEMINI_API_KEY` y 
 
 ## Estado de automatización
 
-La generación del documental largo está configurada, pero debe superar pruebas reales de calidad y estabilidad antes de considerarse lista para producción. El motor de ilustraciones 2D se ha retirado del flujo activo; los vídeos vuelven a utilizar el montaje documental original con fotografías y clips reales.
+La generación del documental largo está configurada, pero debe superar pruebas reales de calidad y estabilidad antes de considerarse lista para producción. El perfil financiero activa por defecto el renderer 2D Stickman. El modo `stock` permite conservar el montaje anterior y `flow_images` usar imágenes creadas manualmente en Google Flow.
 
 La cola de Shorts está implementada como lógica de planificación, pero todavía no genera automáticamente los cinco clips, no conserva sus archivos de vídeo y no los publica. La publicación automática del documental largo en YouTube también permanece desactivada.
 
@@ -80,4 +80,10 @@ Referencias oficiales: [políticas de monetización de YouTube](https://support.
 
 El workflow permite seleccionar `visual_mode: flow_images` para sustituir los clips de stock por imágenes creadas manualmente en Google Flow. Consulta [docs/google_flow_images.md](docs/google_flow_images.md) para el proceso completo.
 
-La generación dentro de Flow sigue siendo manual: Google AI Pro no proporciona por sí solo una API de Flow para GitHub Actions. El renderer local de GitHub Actions añade movimiento de cámara suave, conserva la narración y aplica subtítulos. El modo predeterminado sigue siendo `stock` y no cambia la ejecución diaria programada.
+La generación dentro de Flow sigue siendo manual: Google AI Pro no proporciona por sí solo una API de Flow para GitHub Actions. El renderer local de GitHub Actions añade movimiento de cámara suave, conserva la narración y aplica subtítulos. El modo predeterminado del workflow es `stickman_2d`; no se requieren imágenes subidas para que la ejecución programada tenga este estilo.
+
+## Perfil financiero: Pilar 1
+
+El perfil editorial está en `data/channel_profile_finance.json` y la guía del Pilar 1 en [docs/finance_pillar_1.md](docs/finance_pillar_1.md). El objetivo editorial de «Monopolios invisibles e industrias en la sombra» es aproximadamente el 35% del calendario. El tema piloto de las gafas está marcado como pendiente de verificación: el sistema no debe asumir que el 80%, el coste de 15 dólares ni la afirmación de una fábrica común son hechos.
+
+El workflow manual permite elegir `stickman_2d` (predeterminado), `stock` o `flow_images`. En las ejecuciones programadas se aplica el renderer Stickman 2D financiero automáticamente.
