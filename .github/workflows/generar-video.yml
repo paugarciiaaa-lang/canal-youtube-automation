@@ -487,10 +487,12 @@ jobs:
         run: |
           set -euo pipefail
           image_dir="assets/flow/current"
-          if [ ! -d "$image_dir" ]; then
-            echo "::error::No existe $image_dir. Añade imágenes descargadas desde Google Flow."
-            exit 1
-          fi
+          mkdir -p "$image_dir"
+          python3 scripts/flow_image_validation.py \
+            --manifest output/flow_prompt_pack/scene_manifest.csv \
+            --image-dir "$image_dir" \
+            --report output/flow_image_validation_report.md \
+            --strict
           source_video="${{ steps.prepared_video.outputs.video_path }}"
           python3 scripts/flow_image_renderer.py \
             --video "$source_video" \
@@ -639,6 +641,16 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+      - name: Subir informe de validación de imágenes Flow
+        if: always() && steps.local_time.outputs.run_now == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: flow-image-validation-${{ github.run_number }}
+          path: |
+            output/flow_image_validation_report.md
+            output/flow_image_validation_report.json
+          if-no-files-found: warn
+          retention-days: 14
       - name: Subir vídeo y datos como artefacto descargable
         if: steps.local_time.outputs.run_now == 'true' && success()
         uses: actions/upload-artifact@v4
