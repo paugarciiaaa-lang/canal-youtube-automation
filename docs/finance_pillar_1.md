@@ -1,6 +1,6 @@
 # Pilar 1 — Monopolios invisibles e industrias en la sombra
 
-**Peso editorial objetivo:** 35% del calendario del canal. Este porcentaje describe la estrategia de contenidos, no una cuota de mercado.
+**Peso editorial objetivo:** 35% del calendario, operado como 7 temas del Pilar 1 por cada lote de 20. El selector usa una ventana móvil de 20 episodios. Este porcentaje describe la estrategia de contenidos, no una cuota de mercado.
 
 ## Enfoque
 Investigar empresas que controlan marcas, proveedores, patentes, fabricación, distribución o infraestructuras que el consumidor apenas ve. La historia debe explicar quién posee qué, dónde está el poder de negociación y cómo afecta a precios, disponibilidad o competencia.
