@@ -1,0 +1,86 @@
+name: Montar documental con clips de Google Flow
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode_id:
+        description: "ID de episodio (carpeta dentro de assets/flow/episodes/)"
+        required: true
+        type: string
+      burn_subtitles:
+        description: "Quemar el SRT en el vídeo (si existe)"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: flow-montage-${{ github.event.inputs.episode_id }}
+  cancel-in-progress: false
+
+jobs:
+  montage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Validar ID de episodio y archivos
+        id: paths
+        env:
+          EPISODE_ID: ${{ github.event.inputs.episode_id }}
+          BURN_SUBTITLES: ${{ github.event.inputs.burn_subtitles }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$EPISODE_ID" =~ ^[A-Za-z0-9_-]+$ ]]; then
+            echo "::error::episode_id solo puede contener letras, números, guion y guion bajo."
+            exit 1
+          fi
+          base="assets/flow/episodes/$EPISODE_ID"
+          clips="$base/clips"
+          voice="$base/voiceover.mp3"
+          srt="$base/subtitles.srt"
+          test -d "$clips" || { echo "::error::Falta $clips"; exit 1; }
+          test -f "$voice" || { echo "::error::Falta $voice"; exit 1; }
+          echo "clips_dir=$clips" >> "$GITHUB_OUTPUT"
+          echo "voice=$voice" >> "$GITHUB_OUTPUT"
+          if [ "$BURN_SUBTITLES" = "true" ] && [ -f "$srt" ]; then
+            echo "srt=$srt" >> "$GITHUB_OUTPUT"
+          else
+            echo "srt=" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Instalar FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
+
+      - name: Montar clips, voz y subtítulos
+        env:
+          CLIPS_DIR: ${{ steps.paths.outputs.clips_dir }}
+          VOICE: ${{ steps.paths.outputs.voice }}
+          SRT: ${{ steps.paths.outputs.srt }}
+          EPISODE_ID: ${{ github.event.inputs.episode_id }}
+        run: |
+          set -euo pipefail
+          mkdir -p output
+          args=(--clips-dir "$CLIPS_DIR" --narration "$VOICE" --output "output/$EPISODE_ID-flow-final.mp4")
+          if [ -n "$SRT" ]; then
+            args+=(--subtitles "$SRT")
+          fi
+          python3 scripts/flow_clip_montage.py "${args[@]}"
+
+      - name: Subir vídeo final y control de calidad
+        uses: actions/upload-artifact@v4
+        with:
+          name: flow-video-${{ github.event.inputs.episode_id }}
+          path: |
+            output/*.mp4
+            output/*.qa.json
+          if-no-files-found: error
+          retention-days: 14
