@@ -74,3 +74,10 @@ La política completa está en [MONETIZATION_POLICY.md](MONETIZATION_POLICY.md).
 **Riesgos pendientes:** el pipeline no verifica de forma independiente cada fuente; no crea todavía un inventario completo de licencias por clip; y la autorización comercial de Edge TTS no está confirmada. Por tanto, no puede certificar que un vídeo sea monetizable. Cada ejecución debe mostrar estos puntos como revisión pendiente.
 
 Referencias oficiales: [políticas de monetización de YouTube](https://support.google.com/youtube/answer/1311392), [contenido adecuado para anunciantes](https://support.google.com/youtube/answer/6162278) y [licencia de Pixabay](https://pixabay.com/service/license-summary/).
+
+
+## Google Flow (Google AI Pro) — modo visual opcional
+
+El workflow permite seleccionar `visual_mode: flow_images` para sustituir los clips de stock por imágenes creadas manualmente en Google Flow. Consulta [docs/google_flow_images.md](docs/google_flow_images.md) para el proceso completo.
+
+La generación dentro de Flow sigue siendo manual: Google AI Pro no proporciona por sí solo una API de Flow para GitHub Actions. El renderer local de GitHub Actions añade movimiento de cámara suave, conserva la narración y aplica subtítulos. El modo predeterminado sigue siendo `stock` y no cambia la ejecución diaria programada.
