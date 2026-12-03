@@ -1,21 +1,6 @@
 {
   "items": [
     {
-      "id": "eyewear_brand_ownership",
-      "title": "Ray-Ban, Oakley y otras marcas: quién es dueño de quién en la industria de las gafas",
-      "video_subject": "Ray-Ban, Oakley y otras marcas: quién es dueño de quién en la industria de las gafas",
-      "pillar_id": "pillar_1_hidden_monopolies",
-      "timeliness_type": "evergreen",
-      "timeliness_reason": "Tema evergreen de investigación financiera; verificar fuentes y datos antes del guion.",
-      "research_leads": [
-        "Ray-Ban, Oakley y otras marcas: quién es dueño de quién en la industria de las gafas informe anual registro corporativo fuente primaria",
-        "Ray-Ban, Oakley y otras marcas: quién es dueño de quién en la industria de las gafas autoridad de competencia estudio sectorial metodología"
-      ],
-      "source_urls": [],
-      "checked_on": "",
-      "status": "queued"
-    },
-    {
       "id": "eyewear_market_concentration",
       "title": "El poder oculto en la industria mundial de las gafas: marcas, grupos y competencia",
       "video_subject": "El poder oculto en la industria mundial de las gafas: marcas, grupos y competencia",
