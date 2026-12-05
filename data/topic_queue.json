@@ -1,21 +1,6 @@
 {
   "items": [
     {
-      "id": "inflation_purchasing_power",
-      "title": "Por qué tu dinero compra menos aunque la cifra de tu cuenta no cambie",
-      "video_subject": "Por qué tu dinero compra menos aunque la cifra de tu cuenta no cambie",
-      "pillar_id": "other_finance",
-      "timeliness_type": "evergreen",
-      "timeliness_reason": "Tema evergreen de investigación financiera; verificar fuentes y datos antes del guion.",
-      "research_leads": [
-        "Por qué tu dinero compra menos aunque la cifra de tu cuenta no cambie informe anual registro corporativo fuente primaria",
-        "Por qué tu dinero compra menos aunque la cifra de tu cuenta no cambie autoridad de competencia estudio sectorial metodología"
-      ],
-      "source_urls": [],
-      "checked_on": "",
-      "status": "queued"
-    },
-    {
       "id": "shadow_banking",
       "title": "El sistema financiero en la sombra que opera fuera de la banca tradicional",
       "video_subject": "El sistema financiero en la sombra que opera fuera de la banca tradicional",
