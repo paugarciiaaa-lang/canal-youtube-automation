@@ -24,6 +24,7 @@
     "voynich",
     "eyewear_brand_ownership",
     "bank_business_model",
-    "inflation_purchasing_power"
+    "inflation_purchasing_power",
+    "eyewear_market_concentration"
   ]
 }
