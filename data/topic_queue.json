@@ -1,6 +1,66 @@
 {
   "items": [
     {
+      "id": "eyewear_lens_suppliers",
+      "title": "Las empresas invisibles que fabrican las lentes que usamos cada día",
+      "video_subject": "Las empresas invisibles que fabrican las lentes que usamos cada día",
+      "pillar_id": "pillar_1_hidden_monopolies",
+      "timeliness_type": "evergreen",
+      "timeliness_reason": "Tema evergreen de investigación financiera; verificar fuentes y datos antes del guion.",
+      "research_leads": [
+        "Las empresas invisibles que fabrican las lentes que usamos cada día informe anual registro corporativo fuente primaria",
+        "Las empresas invisibles que fabrican las lentes que usamos cada día autoridad de competencia estudio sectorial metodología"
+      ],
+      "source_urls": [],
+      "checked_on": "",
+      "status": "queued"
+    },
+    {
+      "id": "eyewear_cost_vs_retail",
+      "title": "¿Cuánto cuesta fabricar unas gafas y cuánto pagas en la tienda?",
+      "video_subject": "¿Cuánto cuesta fabricar unas gafas y cuánto pagas en la tienda?",
+      "pillar_id": "pillar_1_hidden_monopolies",
+      "timeliness_type": "evergreen",
+      "timeliness_reason": "Tema evergreen de investigación financiera; verificar fuentes y datos antes del guion.",
+      "research_leads": [
+        "¿Cuánto cuesta fabricar unas gafas y cuánto pagas en la tienda? informe anual registro corporativo fuente primaria",
+        "¿Cuánto cuesta fabricar unas gafas y cuánto pagas en la tienda? autoridad de competencia estudio sectorial metodología"
+      ],
+      "source_urls": [],
+      "checked_on": "",
+      "status": "queued"
+    },
+    {
+      "id": "eyewear_licensing",
+      "title": "Quién gana cuando una marca de lujo aparece en unas gafas",
+      "video_subject": "Quién gana cuando una marca de lujo aparece en unas gafas",
+      "pillar_id": "pillar_1_hidden_monopolies",
+      "timeliness_type": "evergreen",
+      "timeliness_reason": "Tema evergreen de investigación financiera; verificar fuentes y datos antes del guion.",
+      "research_leads": [
+        "Quién gana cuando una marca de lujo aparece en unas gafas informe anual registro corporativo fuente primaria",
+        "Quién gana cuando una marca de lujo aparece en unas gafas autoridad de competencia estudio sectorial metodología"
+      ],
+      "source_urls": [],
+      "checked_on": "",
+      "status": "queued"
+    },
+    {
+      "id": "eyewear_supply_chain",
+      "title": "De la fábrica a la óptica: la cadena de negocio detrás de unas gafas",
+      "video_subject": "De la fábrica a la óptica: la cadena de negocio detrás de unas gafas",
+      "pillar_id": "pillar_1_hidden_monopolies",
+      "timeliness_type": "evergreen",
+      "timeliness_reason": "Tema evergreen de investigación financiera; verificar fuentes y datos antes del guion.",
+      "research_leads": [
+        "De la fábrica a la óptica: la cadena de negocio detrás de unas gafas informe anual registro corporativo fuente primaria",
+        "De la fábrica a la óptica: la cadena de negocio detrás de unas gafas autoridad de competencia estudio sectorial metodología"
+      ],
+      "source_urls": [],
+      "checked_on": "",
+      "status": "queued"
+    },
+    {
       "id": "shadow_banking",
       "title": "El sistema financiero en la sombra que opera fuera de la banca tradicional",
       "video_subject": "El sistema financiero en la sombra que opera fuera de la banca tradicional",
@@ -160,81 +220,6 @@
       "research_leads": [
         "Qué sucede cuando una empresa sale a bolsa y quién cobra en el proceso informe anual registro corporativo fuente primaria",
         "Qué sucede cuando una empresa sale a bolsa y quién cobra en el proceso autoridad de competencia estudio sectorial metodología"
-      ],
-      "source_urls": [],
-      "checked_on": "",
-      "status": "queued"
-    },
-    {
-      "id": "eyewear_market_concentration",
-      "title": "El poder oculto en la industria mundial de las gafas: marcas, grupos y competencia",
-      "video_subject": "El poder oculto en la industria mundial de las gafas: marcas, grupos y competencia",
-      "pillar_id": "pillar_1_hidden_monopolies",
-      "timeliness_type": "evergreen",
-      "timeliness_reason": "Tema evergreen de investigación financiera; verificar fuentes y datos antes del guion.",
-      "research_leads": [
-        "El poder oculto en la industria mundial de las gafas: marcas, grupos y competencia informe anual registro corporativo fuente primaria",
-        "El poder oculto en la industria mundial de las gafas: marcas, grupos y competencia autoridad de competencia estudio sectorial metodología"
-      ],
-      "source_urls": [],
-      "checked_on": "",
-      "status": "queued"
-    },
-    {
-      "id": "eyewear_lens_suppliers",
-      "title": "Las empresas invisibles que fabrican las lentes que usamos cada día",
-      "video_subject": "Las empresas invisibles que fabrican las lentes que usamos cada día",
-      "pillar_id": "pillar_1_hidden_monopolies",
-      "timeliness_type": "evergreen",
-      "timeliness_reason": "Tema evergreen de investigación financiera; verificar fuentes y datos antes del guion.",
-      "research_leads": [
-        "Las empresas invisibles que fabrican las lentes que usamos cada día informe anual registro corporativo fuente primaria",
-        "Las empresas invisibles que fabrican las lentes que usamos cada día autoridad de competencia estudio sectorial metodología"
-      ],
-      "source_urls": [],
-      "checked_on": "",
-      "status": "queued"
-    },
-    {
-      "id": "eyewear_cost_vs_retail",
-      "title": "¿Cuánto cuesta fabricar unas gafas y cuánto pagas en la tienda?",
-      "video_subject": "¿Cuánto cuesta fabricar unas gafas y cuánto pagas en la tienda?",
-      "pillar_id": "pillar_1_hidden_monopolies",
-      "timeliness_type": "evergreen",
-      "timeliness_reason": "Tema evergreen de investigación financiera; verificar fuentes y datos antes del guion.",
-      "research_leads": [
-        "¿Cuánto cuesta fabricar unas gafas y cuánto pagas en la tienda? informe anual registro corporativo fuente primaria",
-        "¿Cuánto cuesta fabricar unas gafas y cuánto pagas en la tienda? autoridad de competencia estudio sectorial metodología"
-      ],
-      "source_urls": [],
-      "checked_on": "",
-      "status": "queued"
-    },
-    {
-      "id": "eyewear_licensing",
-      "title": "Quién gana cuando una marca de lujo aparece en unas gafas",
-      "video_subject": "Quién gana cuando una marca de lujo aparece en unas gafas",
-      "pillar_id": "pillar_1_hidden_monopolies",
-      "timeliness_type": "evergreen",
-      "timeliness_reason": "Tema evergreen de investigación financiera; verificar fuentes y datos antes del guion.",
-      "research_leads": [
-        "Quién gana cuando una marca de lujo aparece en unas gafas informe anual registro corporativo fuente primaria",
-        "Quién gana cuando una marca de lujo aparece en unas gafas autoridad de competencia estudio sectorial metodología"
-      ],
-      "source_urls": [],
-      "checked_on": "",
-      "status": "queued"
-    },
-    {
-      "id": "eyewear_supply_chain",
-      "title": "De la fábrica a la óptica: la cadena de negocio detrás de unas gafas",
-      "video_subject": "De la fábrica a la óptica: la cadena de negocio detrás de unas gafas",
-      "pillar_id": "pillar_1_hidden_monopolies",
-      "timeliness_type": "evergreen",
-      "timeliness_reason": "Tema evergreen de investigación financiera; verificar fuentes y datos antes del guion.",
-      "research_leads": [
-        "De la fábrica a la óptica: la cadena de negocio detrás de unas gafas informe anual registro corporativo fuente primaria",
-        "De la fábrica a la óptica: la cadena de negocio detrás de unas gafas autoridad de competencia estudio sectorial metodología"
       ],
       "source_urls": [],
       "checked_on": "",
