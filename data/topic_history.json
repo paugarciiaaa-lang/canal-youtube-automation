@@ -25,6 +25,7 @@
     "eyewear_brand_ownership",
     "bank_business_model",
     "inflation_purchasing_power",
-    "eyewear_market_concentration"
+    "eyewear_market_concentration",
+    "shadow_banking"
   ]
 }
