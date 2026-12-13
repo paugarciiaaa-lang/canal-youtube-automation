@@ -1,0 +1,6 @@
+# Solicitud de generación por GitHub Actions
+# Este archivo activa el workflow generar-video-canales.yml.
+# Se generan dos trabajos independientes en paralelo:
+# - Ciencia sin Respuesta: ¿Por qué se nos pone la piel de gallina?
+# - Neuronas Sueltas: ¿Por qué no puedes dejar de mirar el móvil aunque no haya nada nuevo?
+requested_at: "2026-12-13"
