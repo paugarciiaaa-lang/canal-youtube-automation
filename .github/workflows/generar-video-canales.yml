@@ -1,0 +1,270 @@
+name: Generar vídeos de Ciencia y Psicología
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "Canal"
+        required: true
+        type: choice
+        options:
+          - ciencia_sin_respuesta
+          - neuronas_sueltas
+      video_subject:
+        description: "Tema del vídeo (puedes dejar el tema sugerido)"
+        required: false
+        type: string
+        default: ""
+      target_minutes:
+        description: "Duración objetivo (minutos)"
+        required: true
+        type: choice
+        options:
+          - "12"
+          - "15"
+        default: "12"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: canales-ciencia-psicologia
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Comprobar secretos
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "$GEMINI_API_KEY" ] && [ -z "$OPENROUTER_API_KEY" ]; then
+            echo "::error::Falta GEMINI_API_KEY u OPENROUTER_API_KEY."
+            exit 1
+          fi
+          if [ -z "$PIXABAY_API_KEY" ]; then
+            echo "::error::Falta PIXABAY_API_KEY."
+            exit 1
+          fi
+
+      - name: Preparar MoneyPrinterTurbo
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch v1.3.10 https://github.com/harry0703/MoneyPrinterTurbo.git mpt
+          python3 scripts/patch_moneyprinter.py
+          python3 -m py_compile mpt/app/services/task.py mpt/app/services/video.py
+
+      - name: Instalar Python y FFmpeg
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: mpt/requirements.txt
+
+      - name: Instalar dependencias
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pip
+          pip install -r mpt/requirements.txt
+          pip install pillow
+
+      - name: Preparar tema y guion editorial
+        env:
+          CHANNEL: ${{ inputs.channel }}
+          USER_TOPIC: ${{ inputs.video_subject }}
+          TARGET_MINUTES: ${{ inputs.target_minutes }}
+        run: |
+          set -euo pipefail
+          mkdir -p output
+          if [ -n "${USER_TOPIC// /}" ]; then
+            TOPIC="$USER_TOPIC"
+          elif [ "$CHANNEL" = "ciencia_sin_respuesta" ]; then
+            TOPIC="¿Por qué se nos pone la piel de gallina?"
+          else
+            TOPIC="¿Por qué no puedes dejar de mirar el móvil aunque no haya nada nuevo?"
+          fi
+          printf '%s\n' "$TOPIC" > output/tema.txt
+          if [ "$CHANNEL" = "ciencia_sin_respuesta" ]; then
+            cat > topic_prompt.txt <<'PROMPT'
+          DOCUMENTAL DE DIVULGACIÓN CIENTÍFICA EN ESPAÑOL DE ESPAÑA. Tema: {TOPIC}. Guion original de 2.000-2.400 palabras para aproximadamente 12-15 minutos. Explica el fenómeno con rigor, claridad y ritmo narrativo. Empieza con un gancho potente y una pregunta que despierte curiosidad. Desarrolla qué ocurre en el cuerpo, qué mecanismos biológicos y evolutivos intervienen, qué sabemos con certeza, qué hipótesis siguen investigándose y qué mitos conviene desmontar. Incluye ejemplos cotidianos, analogías visuales y transiciones entre bloques. No inventes experimentos, cifras, estudios, citas ni conclusiones. Prioriza revisiones científicas, universidades y publicaciones revisadas por pares. Distingue evidencia sólida de hipótesis. Cierra respondiendo la pregunta inicial y dejando una idea memorable. Escribe para narración oral natural, sin encabezados técnicos ni listas dentro del texto. No incluyas instrucciones visuales en el guion.
+          PROMPT
+          else
+            cat > topic_prompt.txt <<'PROMPT'
+          DOCUMENTAL DE PSICOLOGÍA Y COMPORTAMIENTO HUMANO EN ESPAÑOL DE ESPAÑA. Tema: {TOPIC}. Guion original de 2.000-2.400 palabras para aproximadamente 12-15 minutos. Empieza con una escena cotidiana reconocible y un gancho fuerte. Explica los mecanismos psicológicos y neuroconductuales implicados, el papel de la recompensa variable, los hábitos, las notificaciones, la atención y el diseño de las aplicaciones cuando corresponda. Separa hallazgos científicos de simplificaciones populares; evita diagnosticar al espectador o afirmar que todo el mundo reacciona igual. Incluye ejemplos, experimentos y estudios solo si son reales y verificables. Prioriza artículos revisados por pares, universidades y organismos reconocidos. Ofrece estrategias prácticas realistas sin moralizar. Termina con una conclusión clara y memorable. Escribe para narración oral natural, sin encabezados técnicos ni listas dentro del texto. No inventes cifras, estudios ni citas. No incluyas instrucciones visuales en el guion.
+          PROMPT
+          fi
+          python3 - "$TOPIC" <<'PY'
+          import sys
+          from pathlib import Path
+          p=Path("topic_prompt.txt")
+          text=p.read_text(encoding="utf-8").replace("{TOPIC}",sys.argv[1])
+          p.write_text(text,encoding="utf-8")
+          if len(text)>1800:
+              raise SystemExit(f"El prompt supera el límite seguro de MPT: {len(text)} caracteres")
+          print(f"Tema: {sys.argv[1]}")
+          print(f"Prompt editorial: {len(text)} caracteres")
+          PY
+
+      - name: Crear configuración privada
+        working-directory: mpt
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          umask 077
+          cat > config.toml <<EOF
+          [app]
+          video_source = "pixabay"
+          pixabay_api_keys = ["${PIXABAY_API_KEY}"]
+          llm_provider = "gemini"
+          gemini_api_key = "${GEMINI_API_KEY}"
+          gemini_model_name = "gemini-3.8-flash"
+          openrouter_api_key = "${OPENROUTER_API_KEY}"
+          openrouter_base_url = "https://openrouter.ai/api/v1"
+          openrouter_model_name = "nvidia/nemotron-3-ultra-550b-a55b:free"
+          subtitle_provider = "edge"
+          edge_tts_timeout = 600
+          subtitle_burn_enabled = false
+          ffmpeg_concat_timeout_seconds = 7200
+          material_concurrency = 2
+          video_clip_concurrency = 2
+          EOF
+          chmod 600 config.toml
+
+      - name: Generar documental narrado y montado
+        working-directory: mpt
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          TARGET_MINUTES: ${{ inputs.target_minutes }}
+        run: |
+          set -euo pipefail
+          mkdir -p storage/tasks
+          find storage/tasks -mindepth 1 -maxdepth 1 -exec rm -rf {} +
+          TOPIC="$(cat ../output/tema.txt)"
+          PROMPT="$(cat ../topic_prompt.txt)"
+          run_model() {
+            local provider="$1" model="$2" key="$3"
+            python3 - "$provider" "$model" "$key" <<'PY'
+          import json,re,sys
+          from pathlib import Path
+          provider,model,key=sys.argv[1:4]
+          p=Path("config.toml")
+          s=p.read_text(encoding="utf-8")
+          for k,v in (("llm_provider",provider),(key,model)):
+              s,n=re.subn(rf"(?m)^{re.escape(k)}\\s*=.*$",f"{k} = {json.dumps(v)}",s,count=1)
+              if n!=1: raise SystemExit(f"No se encontró {k} en config.toml")
+          p.write_text(s,encoding="utf-8")
+          PY
+            set +e
+            timeout --signal=TERM --kill-after=60s 145m python3 cli.py \
+              --video-subject "$TOPIC" \
+              --video-script-prompt "$PROMPT" \
+              --video-source pixabay \
+              --video-language es-ES \
+              --voice-name "es-ES-AlvaroNeural" \
+              --voice-rate 0.95 \
+              --paragraph-number 10 \
+              --video-aspect "16:9" \
+              --video-fit-mode "cover" \
+              --video-clip-duration 6 \
+              --video-transition-mode "fade-in" \
+              --bgm-type none \
+              --bgm-volume 0 \
+              --subtitle-enabled \
+              --subtitle-display-mode word_by_word \
+              --subtitle-animation none \
+              --font-size 54 \
+              --text-fore-color "#FFE36E" \
+              --stroke-color "#171717" \
+              --stroke-width 3 \
+              --subtitle-position bottom \
+              --subtitle-background-enabled \
+              --subtitle-background-color "#171717" \
+              --rounded-subtitle-background \
+              --n-threads 2 \
+              --match-materials-to-script \
+              --stop-at video 2>&1 | tee ../output/generation.log
+            status=${PIPESTATUS[0]}
+            set -e
+            if [ "$status" -ne 0 ]; then return "$status"; fi
+            video="$(find storage/tasks -type f -name '*.mp4' -size +1M -printf '%T@ %p\\n' | sort -nr | head -n 1 | cut -d' ' -f2-)"
+            if [ -z "$video" ] || [ ! -f "$video" ]; then return 3; fi
+            duration="$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$video")"
+            python3 - "$duration" "$TARGET_MINUTES" <<'PY'
+          import sys
+          seconds=float(sys.argv[1]); target=int(sys.argv[2])
+          print(f"Duración renderizada: {seconds/60:.1f} minutos")
+          if seconds < 600: raise SystemExit("El vídeo dura menos de 10 minutos.")
+          PY
+            mkdir -p ../output
+            cp "$video" ../output/video-final.mp4
+            cp "$(dirname "$video")/subtitle.srt" ../output/subtitles.srt
+            return 0
+          }
+          success=false
+          if [ -n "$GEMINI_API_KEY" ]; then
+            for model in gemini-3.5-flash-lite gemini-3.8-flash; do
+              if run_model gemini "$model" gemini_model_name; then success=true; break; fi
+              echo "Fallo con $model; se probará el siguiente modelo."
+            done
+          fi
+          if [ "$success" != true ] && [ -n "$OPENROUTER_API_KEY" ]; then
+            if run_model openrouter "nvidia/nemotron-3-ultra-550b-a55b:free" openrouter_model_name; then success=true; fi
+          fi
+          if [ "$success" != true ]; then
+            echo "::error::No se ha podido generar un MP4 válido."
+            exit 1
+          fi
+
+      - name: Comprobar el MP4 y guardar informe técnico
+        run: |
+          set -euo pipefail
+          test -s output/video-final.mp4
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 output/video-final.mp4 > output/duration_seconds.txt
+          ffprobe -v error -show_entries stream=codec_type,codec_name,width,height -of json output/video-final.mp4 > output/media_info.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          seconds=float(Path("output/duration_seconds.txt").read_text())
+          info=json.loads(Path("output/media_info.json").read_text())
+          kinds={s.get("codec_type") for s in info.get("streams",[])}
+          if seconds<600: raise SystemExit("Control de calidad: duración inferior a 10 minutos.")
+          if not {"video","audio"}.issubset(kinds): raise SystemExit("Falta pista de vídeo o audio.")
+          print(f"MP4 validado: {seconds/60:.1f} minutos; audio y vídeo presentes.")
+          PY
+          {
+            echo "## Vídeo generado"
+            echo "- Canal: ${{ inputs.channel }}"
+            echo "- Tema: $(cat output/tema.txt)"
+            echo "- Duración: $(python3 -c 'print(round(float(open("output/duration_seconds.txt").read())/60,1))') minutos"
+            echo "- Formato: 16:9"
+            echo "- Narración: español de España"
+            echo "- Publicación automática: desactivada"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Subir MP4 y subtítulos como artefacto descargable
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ inputs.channel }}-${{ github.run_number }}
+          path: |
+            output/video-final.mp4
+            output/tema.txt
+            output/subtitles.srt
+            output/duration_seconds.txt
+            output/media_info.json
+            output/generation.log
+          if-no-files-found: error
+          retention-days: 14
