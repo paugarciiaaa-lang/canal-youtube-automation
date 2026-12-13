@@ -1,28 +1,9 @@
 name: Generar vídeos de Ciencia y Psicología
 
 on:
-  workflow_dispatch:
-    inputs:
-      channel:
-        description: "Canal"
-        required: true
-        type: choice
-        options:
-          - ciencia_sin_respuesta
-          - neuronas_sueltas
-      video_subject:
-        description: "Tema del vídeo (puedes dejar el tema sugerido)"
-        required: false
-        type: string
-        default: ""
-      target_minutes:
-        description: "Duración objetivo (minutos)"
-        required: true
-        type: choice
-        options:
-          - "12"
-          - "15"
-        default: "12"
+  push:
+    paths:
+      - "video_requests/launch.yml"
 
 permissions:
   contents: read
@@ -33,6 +14,16 @@ concurrency:
 
 jobs:
   generate:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - channel: ciencia_sin_respuesta
+            topic: "¿Por qué se nos pone la piel de gallina?"
+            target_minutes: "12"
+          - channel: neuronas_sueltas
+            topic: "¿Por qué no puedes dejar de mirar el móvil aunque no haya nada nuevo?"
+            target_minutes: "12"
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
@@ -81,9 +72,9 @@ jobs:
 
       - name: Preparar tema y guion editorial
         env:
-          CHANNEL: ${{ inputs.channel }}
-          USER_TOPIC: ${{ inputs.video_subject }}
-          TARGET_MINUTES: ${{ inputs.target_minutes }}
+          CHANNEL: ${{ matrix.channel }}
+          USER_TOPIC: ${{ matrix.topic }}
+          TARGET_MINUTES: ${{ matrix.target_minutes }}
         run: |
           set -euo pipefail
           mkdir -p output
@@ -148,7 +139,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          TARGET_MINUTES: ${{ inputs.target_minutes }}
+          TARGET_MINUTES: ${{ matrix.target_minutes }}
         run: |
           set -euo pipefail
           mkdir -p storage/tasks
@@ -247,7 +238,7 @@ jobs:
           PY
           {
             echo "## Vídeo generado"
-            echo "- Canal: ${{ inputs.channel }}"
+            echo "- Canal: ${{ matrix.channel }}"
             echo "- Tema: $(cat output/tema.txt)"
             echo "- Duración: $(python3 -c 'print(round(float(open("output/duration_seconds.txt").read())/60,1))') minutos"
             echo "- Formato: 16:9"
@@ -258,7 +249,7 @@ jobs:
       - name: Subir MP4 y subtítulos como artefacto descargable
         uses: actions/upload-artifact@v4
         with:
-          name: video-${{ inputs.channel }}-${{ github.run_number }}
+          name: video-${{ matrix.channel }}-${{ github.run_number }}
           path: |
             output/video-final.mp4
             output/tema.txt
