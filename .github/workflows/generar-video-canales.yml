@@ -164,7 +164,7 @@ jobs:
           p=Path("config.toml")
           s=p.read_text(encoding="utf-8")
           for k,v in (("llm_provider",provider),(key,model)):
-              s,n=re.subn(rf"(?m)^{re.escape(k)}\\s*=.*$",f"{k} = {json.dumps(v)}",s,count=1)
+              s,n=re.subn(rf"(?m)^{re.escape(k)}\s*=.*$",f"{k} = {json.dumps(v)}",s,count=1)
               if n!=1: raise SystemExit(f"No se encontró {k} en config.toml")
           p.write_text(s,encoding="utf-8")
           PY
@@ -200,7 +200,7 @@ jobs:
             status=${PIPESTATUS[0]}
             set -e
             if [ "$status" -ne 0 ]; then return "$status"; fi
-            video="$(find storage/tasks -type f -name '*.mp4' -size +1M -printf '%T@ %p\\n' | sort -nr | head -n 1 | cut -d' ' -f2-)"
+            video="$(find storage/tasks -type f -name '*.mp4' -size +1M -printf '%T@ %p\n' | sort -nr | head -n 1 | cut -d' ' -f2-)"
             if [ -z "$video" ] || [ ! -f "$video" ]; then return 3; fi
             duration="$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$video")"
             python3 - "$duration" "$TARGET_MINUTES" <<'PY'
