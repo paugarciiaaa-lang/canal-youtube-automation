@@ -1,21 +1,6 @@
 {
   "items": [
     {
-      "id": "buy_now_pay_later",
-      "title": "Cómo funciona el negocio de compra ahora y paga después",
-      "video_subject": "Cómo funciona el negocio de compra ahora y paga después",
-      "pillar_id": "other_finance",
-      "timeliness_type": "evergreen",
-      "timeliness_reason": "Tema evergreen de investigación financiera; verificar fuentes y datos antes del guion.",
-      "research_leads": [
-        "Cómo funciona el negocio de compra ahora y paga después informe anual registro corporativo fuente primaria",
-        "Cómo funciona el negocio de compra ahora y paga después autoridad de competencia estudio sectorial metodología"
-      ],
-      "source_urls": [],
-      "checked_on": "",
-      "status": "queued"
-    },
-    {
       "id": "financial_bubbles",
       "title": "Cómo se forma una burbuja financiera y por qué tanta gente entra tarde",
       "video_subject": "Cómo se forma una burbuja financiera y por qué tanta gente entra tarde",
